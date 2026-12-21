@@ -1,0 +1,346 @@
+{
+  "name": "AI Customer Support",
+  "theme": "brand",
+  "people": [
+    {
+      "id": "customer",
+      "name": "Customer",
+      "description": "Buys solar kits and furniture online or on WhatsApp"
+    },
+    {
+      "id": "colleague",
+      "name": "Support Colleague",
+      "description": "Takes over threads the bot escalates"
+    },
+    {
+      "id": "admin",
+      "name": "Admin",
+      "description": "Runs the bot day to day from the dashboard"
+    }
+  ],
+  "systems": [
+    {
+      "id": "support",
+      "name": "AI Customer Support",
+      "description": "Answers Musha Living's support emails or hands them to a colleague",
+      "containers": [
+        {
+          "id": "poller",
+          "name": "Email Poller",
+          "technology": "Python, Pydantic AI",
+          "description": "Watches the inbox, decides, then replies or escalates",
+          "components": [
+            {
+              "id": "loop",
+              "name": "Poll Loop",
+              "technology": "poller.py",
+              "description": "Fetches new mail on a timer; one bad email never stops it"
+            },
+            {
+              "id": "pipeline",
+              "name": "Message Pipeline",
+              "technology": "pipeline.py",
+              "description": "Claims each email, runs the decision, sends and labels"
+            },
+            {
+              "id": "guards",
+              "name": "Sender Guards",
+              "technology": "guards.py",
+              "description": "Lets through only test senders, new mail, no auto-replies"
+            },
+            {
+              "id": "gmailclient",
+              "name": "Gmail Client",
+              "technology": "gmail.py, Google API client",
+              "description": "Lists, reads, replies to and labels messages"
+            },
+            {
+              "id": "decide",
+              "name": "Decision Maker",
+              "technology": "decide.py, rules.py",
+              "description": "Final say in code: reply or escalate, and the next step"
+            },
+            {
+              "id": "classifier",
+              "name": "Classifier",
+              "technology": "Pydantic AI agent",
+              "description": "Picks the section and flags must-escalate emails"
+            },
+            {
+              "id": "agent",
+              "name": "Reply Agent",
+              "technology": "Pydantic AI agent with tools",
+              "description": "Drafts the answer from knowledge base sections only"
+            },
+            {
+              "id": "safety",
+              "name": "Safety Filter",
+              "technology": "safety.py, regex",
+              "description": "Blocks links, contacts, promises and AI mentions"
+            },
+            {
+              "id": "store",
+              "name": "Support Store",
+              "technology": "db.py, psycopg",
+              "description": "Saves events, tickets and messages; reads the knowledge base"
+            }
+          ]
+        },
+        {
+          "id": "dashboard",
+          "name": "Dashboard",
+          "technology": "Angular, served by nginx",
+          "description": "Trend dashboard, tickets with SLA badges, knowledge base, SLA rules, audit log"
+        },
+        {
+          "id": "api",
+          "name": "Support API",
+          "technology": "Python, FastAPI",
+          "description": "Dashboard API: tickets, SLA clocks in business hours, audit log, staff assistant"
+        },
+        {
+          "id": "db",
+          "name": "Support Database",
+          "technology": "PostgreSQL 18 in Docker",
+          "shape": "database",
+          "description": "Tickets, messages, knowledge base, SLA rules and the append-only audit log"
+        }
+      ]
+    },
+    {
+      "id": "gmail",
+      "name": "Gmail",
+      "external": true,
+      "description": "The support inbox, with ai-processed and needs-human labels"
+    },
+    {
+      "id": "openai",
+      "name": "AI Provider",
+      "external": true,
+      "description": "Language models that classify emails and draft replies"
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "external": true,
+      "description": "Planned: customer chats through Meta's Cloud API"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "customer",
+      "to": "support",
+      "description": "Emails questions, through Gmail, to"
+    },
+    {
+      "from": "customer",
+      "to": "poller",
+      "description": "Emails questions, through Gmail, to"
+    },
+    {
+      "from": "support",
+      "to": "gmail",
+      "description": "Reads new mail, replies and adds labels in"
+    },
+    {
+      "from": "support",
+      "to": "openai",
+      "description": "Classifies emails and drafts replies with"
+    },
+    {
+      "from": "poller",
+      "to": "gmail",
+      "description": "Reads new mail, replies and adds labels in",
+      "technology": "Gmail API, HTTPS, OAuth"
+    },
+    {
+      "from": "poller",
+      "to": "openai",
+      "description": "Classifies emails and drafts replies with",
+      "technology": "HTTPS"
+    },
+    {
+      "from": "poller",
+      "to": "db",
+      "description": "Records tickets and reads knowledge base from",
+      "technology": "SQL"
+    },
+    {
+      "from": "loop",
+      "to": "gmailclient",
+      "description": "Lists unprocessed inbox messages with"
+    },
+    {
+      "from": "loop",
+      "to": "pipeline",
+      "description": "Hands each new message to"
+    },
+    {
+      "from": "pipeline",
+      "to": "guards",
+      "description": "Checks sender, age and headers with"
+    },
+    {
+      "from": "pipeline",
+      "to": "store",
+      "description": "Claims the event and saves the ticket in"
+    },
+    {
+      "from": "pipeline",
+      "to": "decide",
+      "description": "Asks reply or escalate from"
+    },
+    {
+      "from": "pipeline",
+      "to": "gmailclient",
+      "description": "Sends the reply and adds labels through"
+    },
+    {
+      "from": "decide",
+      "to": "classifier",
+      "description": "Classifies the thread with"
+    },
+    {
+      "from": "decide",
+      "to": "agent",
+      "description": "Gets a draft answer from"
+    },
+    {
+      "from": "decide",
+      "to": "safety",
+      "description": "Re-checks the final text with"
+    },
+    {
+      "from": "agent",
+      "to": "safety",
+      "description": "Validates each draft with"
+    },
+    {
+      "from": "agent",
+      "to": "store",
+      "description": "Fetches knowledge base sections from"
+    },
+    {
+      "from": "classifier",
+      "to": "openai",
+      "description": "Asks a language model to classify",
+      "technology": "HTTPS"
+    },
+    {
+      "from": "agent",
+      "to": "openai",
+      "description": "Asks a language model to draft and call tools",
+      "technology": "HTTPS"
+    },
+    {
+      "from": "gmailclient",
+      "to": "gmail",
+      "description": "Reads, sends and labels mail in",
+      "technology": "Gmail API, HTTPS, OAuth"
+    },
+    {
+      "from": "store",
+      "to": "db",
+      "description": "Reads and writes rows in",
+      "technology": "SQL"
+    },
+    {
+      "from": "admin",
+      "to": "support",
+      "description": "Manages the knowledge base and users in"
+    },
+    {
+      "from": "colleague",
+      "to": "support",
+      "description": "Answers escalated tickets in"
+    },
+    {
+      "from": "customer",
+      "to": "whatsapp",
+      "description": "Chats with Musha Living on (planned)"
+    },
+    {
+      "from": "whatsapp",
+      "to": "support",
+      "description": "Forwards customer chats to (planned)"
+    },
+    {
+      "from": "support",
+      "to": "whatsapp",
+      "description": "Replies to chats through (planned)"
+    },
+    {
+      "from": "admin",
+      "to": "dashboard",
+      "description": "Manages the knowledge base and users in",
+      "technology": "HTTPS"
+    },
+    {
+      "from": "colleague",
+      "to": "dashboard",
+      "description": "Answers and closes escalated tickets in",
+      "technology": "HTTPS"
+    },
+    {
+      "from": "dashboard",
+      "to": "api",
+      "description": "Reads and changes data through",
+      "technology": "JSON over HTTPS"
+    },
+    {
+      "from": "api",
+      "to": "db",
+      "description": "Reads and writes tickets, users and the knowledge base in",
+      "technology": "SQL"
+    },
+    {
+      "from": "api",
+      "to": "gmail",
+      "description": "Sends colleague replies through",
+      "technology": "Gmail API, HTTPS"
+    },
+    {
+      "from": "api",
+      "to": "openai",
+      "description": "Runs the staff assistant with",
+      "technology": "HTTPS"
+    },
+    {
+      "from": "whatsapp",
+      "to": "api",
+      "description": "Forwards customer chats to (planned)",
+      "technology": "HTTPS webhook"
+    },
+    {
+      "from": "api",
+      "to": "whatsapp",
+      "description": "Sends replies and templates through (planned)",
+      "technology": "Cloud API, HTTPS"
+    }
+  ],
+  "views": [
+    {
+      "type": "context",
+      "scope": "support",
+      "key": "level-1-context",
+      "description": "Who uses it and what it depends on"
+    },
+    {
+      "type": "container",
+      "scope": "support",
+      "key": "level-2-container",
+      "description": "The parts that run and where data lives, with WhatsApp planned",
+      "excludeRelationships": [
+        {
+          "from": "api",
+          "to": "openai"
+        },
+        {
+          "from": "api",
+          "to": "gmail"
+        }
+      ],
+      "direction": "TB"
+    }
+  ]
+}

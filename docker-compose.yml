@@ -1,0 +1,96 @@
+# Whole project:
+#   nginx     reverse proxy + serves the dashboard  (the public port)
+#   frontend  builds the Angular dashboard into the shared volume, then exits
+#   api       FastAPI, reachable only through nginx
+#   poller    checks the inbox and answers emails
+#   postgres  the database (data in the pgdata volume)
+#   migrate   applies new migrations, loads the knowledge base and the demo data, then exits
+#
+# Postgres settings come from .env next to this file (see .env.example); the app's other
+# settings from backend/.env.
+#
+#   docker compose up -d --build      start everything, dashboard on http://localhost:8080
+#   docker compose logs -f poller     watch the poller
+#   docker compose down               stop (data stays in the pgdata volume)
+
+x-database-url: &database-url
+  DATABASE_URL: postgresql://${POSTGRES_USER:?set in .env}:${POSTGRES_PASSWORD:?set in .env}@postgres:5432/${POSTGRES_DB:?set in .env}
+
+services:
+  nginx:
+    image: nginx:1.29-alpine
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - dashboard:/usr/share/nginx/html:ro
+    depends_on:
+      frontend:
+        condition: service_completed_successfully
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    volumes:
+      - dashboard:/dist
+
+  api:
+    build: ./backend
+    env_file: backend/.env
+    environment: *database-url
+    # Not published: only nginx reaches it, on the internal network.
+    expose:
+      - "8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  poller:
+    build: ./backend
+    env_file: backend/.env
+    environment: *database-url
+    command: ["python", "-m", "app.scheduler.inbox_poller"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    # Published on localhost only, so `fastapi dev` and the local poller can use it too.
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  migrate:
+    build: ./backend
+    env_file: backend/.env
+    environment: *database-url
+    command: ["sh", "-c", "python -m scripts.migrate && python -m scripts.seed_knowledge_base && python -m scripts.seed_demo"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  dashboard:
+  pgdata:
