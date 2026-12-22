@@ -888,14 +888,31 @@ a.kpi.card:hover {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background-color: var(--dark);
-  // Blueprint grid, like the site's dark bands.
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
+  // The wallpaper's dashboard sits on the right, so the card goes in the empty space on the left.
+  justify-content: flex-start;
+  padding: 24px 24px 24px clamp(24px, 9vw, 160px);
+  box-sizing: border-box;
+  background-color: var(--dark-2);
+  background-image: url('/images/login-wallpaper.jpg');
+  background-image: image-set(url('/images/login-wallpaper.webp') type('image/webp'),
+                              url('/images/login-wallpaper.jpg') type('image/jpeg'));
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+}
+// Phones and narrow windows: the dashboard art would sit under the card, so centre the card and
+// darken the picture behind it.
+@media (max-width: 900px) {
+  .login-screen {
+    justify-content: center;
+    padding: 24px;
+    background-image: linear-gradient(rgba(4, 10, 42, 0.72), rgba(4, 10, 42, 0.72)),
+                      url('/images/login-wallpaper.jpg');
+    background-image: linear-gradient(rgba(4, 10, 42, 0.72), rgba(4, 10, 42, 0.72)),
+                      image-set(url('/images/login-wallpaper.webp') type('image/webp'),
+                                url('/images/login-wallpaper.jpg') type('image/jpeg'));
+    background-position: 70% center;
+  }
 }
 .login-card {
   width: 100%;
