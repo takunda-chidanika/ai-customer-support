@@ -3,8 +3,17 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 Section = Literal[
-    "solar-kits", "furniture", "orders-and-payments", "delivery", "returns-and-warranty", "other"
+    "solar-kits", "furniture", "orders-and-payments", "delivery", "returns-and-warranty",
+    "company", "policies", "other",
 ]
+
+# Which always-escalate rule applied. For the request rules the customer still gets an answer
+# to any general question before the hand-over; the others get the acknowledgement only.
+Rule = Literal[
+    "anger", "refund", "payment", "person", "order-status", "order-change", "safety",
+    "instructions", "off-topic",
+]
+HANDOFF_RULES = {"refund", "payment", "person", "order-status", "order-change"}
 
 
 class Classification(BaseModel):
@@ -13,6 +22,7 @@ class Classification(BaseModel):
         description="Language of the latest customer message, e.g. English, Shona or Ndebele"
     )
     needs_human: bool = Field(description="True when an always-escalate rule applies")
+    rule: Rule | None = Field(default=None, description="The always-escalate rule that applies, when needs_human")
     reason: str = Field(description="One sentence explaining the classification")
     acknowledgement: str = Field(
         description="Short note to the customer, in their language, that a colleague replies"

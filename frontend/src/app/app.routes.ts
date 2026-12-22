@@ -14,6 +14,7 @@ import { Users } from './features/users/users';
 import { Shell } from './layout/shell';
 
 const TICKETS = { label: 'Tickets', link: '/tickets' };
+const ENQUIRIES = { label: 'Enquiries', link: '/enquiries' };
 const KNOWLEDGE = { label: 'Knowledge base', link: '/knowledge-base' };
 const USERS = { label: 'Users', link: '/users' };
 
@@ -28,6 +29,13 @@ export const routes: Routes = [
       { path: 'dashboard', component: Dashboard, title: 'Dashboard', data: { breadcrumb: 'Dashboard' } },
       { path: 'events', component: Events, title: 'Events', data: { breadcrumb: 'Events' } },
       { path: 'tickets', component: Tickets, title: 'Tickets', data: { breadcrumb: 'Tickets' } },
+      { path: 'enquiries', component: Tickets, title: 'Enquiries', data: { breadcrumb: 'Enquiries', kind: 'enquiry' } },
+      {
+        path: 'enquiries/:id',
+        component: TicketDetail,
+        title: 'Enquiry',
+        data: { breadcrumb: 'Enquiry', parent: ENQUIRIES },
+      },
       {
         path: 'tickets/:id',
         component: TicketDetail,

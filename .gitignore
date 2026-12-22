@@ -15,3 +15,10 @@ node_modules/
 frontend/dist/
 # Local docs (test emails etc.), not committed
 backend/docs/
+
+# start.sh tunnel state
+.tunnel.pid
+.tunnel.log
+
+# Stored attachments (local runs)
+backend/media/

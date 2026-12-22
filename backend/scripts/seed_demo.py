@@ -343,6 +343,8 @@ def stamp_escalations() -> None:
               t.updated_at)
             where t.gmail_thread_id like 'demo-%' and t.escalated_at is null
               and t.status in ('escalated', 'closed')
+              -- auto-closed after the assistant's answer: never went to a colleague
+              and t.closed_reason is distinct from 'expired'
             """
         )
 

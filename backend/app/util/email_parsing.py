@@ -31,6 +31,23 @@ def has_attachments(message: dict) -> bool:
     return walk(message["payload"])
 
 
+def attachment_parts(message: dict) -> list[dict]:
+    """The message's files: {filename, mime_type, attachment_id or data (base64url), size}."""
+    found = []
+
+    def walk(part: dict) -> None:
+        body = part.get("body", {})
+        if part.get("filename") and (body.get("attachmentId") or body.get("data")):
+            found.append({"filename": part["filename"], "mime_type": part.get("mimeType", ""),
+                          "attachment_id": body.get("attachmentId"), "data": body.get("data"),
+                          "size": body.get("size", 0)})
+        for child in part.get("parts", []):
+            walk(child)
+
+    walk(message["payload"])
+    return found
+
+
 def strip_quoted(text: str) -> str:
     """Drop the quoted earlier messages that mail clients add below a reply."""
     lines = []

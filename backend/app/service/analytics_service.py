@@ -47,9 +47,11 @@ def summary(days: int) -> dict:
             continue
         b = buckets[key]
         b["tickets"] += 1
-        if ticket["status"] == "answered" and ticket["id"] not in human:
+        expired = ticket.get("closed_reason") == "expired"
+        escalated = ticket.get("escalated_at") is not None
+        if (ticket["status"] == "answered" or (expired and not escalated)) and ticket["id"] not in human:
             b["answered_by_ai"] += 1
-        if ticket["status"] in ("escalated", "closed"):
+        if ticket["status"] == "escalated" or (ticket["status"] == "closed" and (not expired or escalated)):
             b["needed_person"] += 1
         for name, clock in clocks[ticket["id"]].items():
             if not clock or clock["stopped_at"] is None:
@@ -85,7 +87,7 @@ def summary(days: int) -> dict:
     for ticket in escalated:
         head = sla_service.headline(open_clocks[ticket["id"]])
         attention.append({
-            "id": ticket["id"], "subject": ticket["subject"], "customer_email": ticket["customer_email"],
+            "id": ticket["id"], "subject": ticket["subject"], "customer_email": ticket["customer_email"] or ticket.get("customer_phone") or "",
             "category": ticket["category"], "proposed_action": ticket["proposed_action"],
             "escalated_at": ticket["escalated_at"], "sla": head,
         })

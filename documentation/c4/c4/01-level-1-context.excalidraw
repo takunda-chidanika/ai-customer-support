@@ -6,8 +6,8 @@
   {
    "id": "ec3329e4528a481db65c",
    "type": "text",
-   "x": 0.0,
-   "y": -172.97,
+   "x": -0.02,
+   "y": -172.99,
    "width": 474.49,
    "height": 57.5,
    "angle": 0,
@@ -42,8 +42,8 @@
   {
    "id": "534e320c2ce0d028c295",
    "type": "text",
-   "x": 0.0,
-   "y": -109.47,
+   "x": -0.02,
+   "y": -109.49,
    "width": 413.13,
    "height": 34.5,
    "angle": 0,
@@ -78,8 +78,8 @@
   {
    "id": "5d09e9e93fe5700bab6f",
    "type": "text",
-   "x": 0.0,
-   "y": -68.97,
+   "x": -0.02,
+   "y": -68.99,
    "width": 326.66,
    "height": 27.0,
    "angle": 0,
@@ -114,10 +114,10 @@
   {
    "id": "2d9ff8b0df14871eaa50",
    "type": "rectangle",
-   "x": 316.0,
-   "y": 311.04,
+   "x": 330.98,
+   "y": 310.62,
    "width": 284,
-   "height": 168.93,
+   "height": 193.9,
    "angle": 0,
    "strokeColor": "#f7c948",
    "backgroundColor": "#1c3076",
@@ -174,8 +174,8 @@
   {
    "id": "9ecbd5b3f308d2d49670",
    "type": "text",
-   "x": 332.0,
-   "y": 327.04,
+   "x": 346.98,
+   "y": 326.62,
    "width": 252,
    "height": 27.6,
    "angle": 0,
@@ -212,8 +212,8 @@
   {
    "id": "275b1210af569f227fdd",
    "type": "text",
-   "x": 332.0,
-   "y": 362.64,
+   "x": 346.98,
+   "y": 362.22,
    "width": 252,
    "height": 18.4,
    "angle": 0,
@@ -250,10 +250,10 @@
   {
    "id": "5850dc7114cb24f6fec1",
    "type": "text",
-   "x": 332.0,
-   "y": 389.04,
+   "x": 346.98,
+   "y": 388.62,
    "width": 252,
-   "height": 74.93,
+   "height": 99.9,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -275,8 +275,8 @@
    "updated": 1,
    "link": null,
    "locked": false,
-   "text": "Answers Musha Living's\nsupport emails or hands\nthem to a colleague",
-   "originalText": "Answers Musha Living's support emails or hands them to a colleague",
+   "text": "Answers Musha Living's\nsupport emails and\nWhatsApp chats or hands\nthem to a colleague",
+   "originalText": "Answers Musha Living's support emails and WhatsApp chats or hands them to a colleague",
    "fontSize": 18.5,
    "fontFamily": 6,
    "textAlign": "center",
@@ -288,8 +288,8 @@
   {
    "id": "50f7016b8a9d74f4e957",
    "type": "rectangle",
-   "x": 0.0,
-   "y": 48.03,
+   "x": -0.02,
+   "y": 48.01,
    "width": 284,
    "height": 143.95,
    "angle": 0,
@@ -328,8 +328,8 @@
   {
    "id": "fb83a6cb69d74b0dc47c",
    "type": "ellipse",
-   "x": 112.0,
-   "y": 0.03,
+   "x": 111.98,
+   "y": 0.01,
    "width": 60,
    "height": 60,
    "angle": 0,
@@ -357,8 +357,8 @@
   {
    "id": "343e4d8171cf713dd2ac",
    "type": "text",
-   "x": 16.0,
-   "y": 64.03,
+   "x": 15.98,
+   "y": 64.01,
    "width": 252,
    "height": 27.6,
    "angle": 0,
@@ -395,8 +395,8 @@
   {
    "id": "970db769f547df74f6ee",
    "type": "text",
-   "x": 16.0,
-   "y": 99.62,
+   "x": 15.98,
+   "y": 99.61,
    "width": 252,
    "height": 18.4,
    "angle": 0,
@@ -433,8 +433,8 @@
   {
    "id": "f3e8b1d7df6ab97f2c9b",
    "type": "text",
-   "x": 16.0,
-   "y": 126.03,
+   "x": 15.98,
+   "y": 126.01,
    "width": 252,
    "height": 49.95,
    "angle": 0,
@@ -471,8 +471,8 @@
   {
    "id": "64f4cebe81b0c298338d",
    "type": "rectangle",
-   "x": 473.0,
-   "y": 579.04,
+   "x": 488.98,
+   "y": 603.6,
    "width": 284,
    "height": 168.93,
    "angle": 0,
@@ -507,8 +507,8 @@
   {
    "id": "5daeecabaddde20003aa",
    "type": "text",
-   "x": 489.0,
-   "y": 595.04,
+   "x": 504.98,
+   "y": 619.6,
    "width": 252,
    "height": 27.6,
    "angle": 0,
@@ -545,8 +545,8 @@
   {
    "id": "d5bfc4b98ab4422505c0",
    "type": "text",
-   "x": 489.0,
-   "y": 630.64,
+   "x": 504.98,
+   "y": 655.2,
    "width": 252,
    "height": 18.4,
    "angle": 0,
@@ -583,8 +583,8 @@
   {
    "id": "05e7941dec51f3c69378",
    "type": "text",
-   "x": 489.0,
-   "y": 657.04,
+   "x": 504.98,
+   "y": 681.6,
    "width": 252,
    "height": 74.93,
    "angle": 0,
@@ -621,8 +621,8 @@
   {
    "id": "b07216b1863b1e63b2f0",
    "type": "rectangle",
-   "x": 789.0,
-   "y": 579.04,
+   "x": 804.98,
+   "y": 603.6,
    "width": 284,
    "height": 168.93,
    "angle": 0,
@@ -657,8 +657,8 @@
   {
    "id": "5a2ade7b59e74fb55273",
    "type": "text",
-   "x": 805.0,
-   "y": 595.04,
+   "x": 820.98,
+   "y": 619.6,
    "width": 252,
    "height": 27.6,
    "angle": 0,
@@ -695,8 +695,8 @@
   {
    "id": "f21f61771eaca9c328cb",
    "type": "text",
-   "x": 805.0,
-   "y": 630.64,
+   "x": 820.98,
+   "y": 655.2,
    "width": 252,
    "height": 18.4,
    "angle": 0,
@@ -733,8 +733,8 @@
   {
    "id": "285f88209f7014f49f66",
    "type": "text",
-   "x": 805.0,
-   "y": 657.04,
+   "x": 820.98,
+   "y": 681.6,
    "width": 252,
    "height": 74.93,
    "angle": 0,
@@ -771,8 +771,8 @@
   {
    "id": "b272742862f2e1ed4750",
    "type": "rectangle",
-   "x": 316.0,
-   "y": 48.03,
+   "x": 327.98,
+   "y": 48.01,
    "width": 284,
    "height": 143.95,
    "angle": 0,
@@ -807,8 +807,8 @@
   {
    "id": "58f640a614633cebe443",
    "type": "ellipse",
-   "x": 428.0,
-   "y": 0.03,
+   "x": 439.98,
+   "y": 0.01,
    "width": 60,
    "height": 60,
    "angle": 0,
@@ -836,8 +836,8 @@
   {
    "id": "bfff534829d6921acf75",
    "type": "text",
-   "x": 332.0,
-   "y": 64.03,
+   "x": 343.98,
+   "y": 64.01,
    "width": 252,
    "height": 27.6,
    "angle": 0,
@@ -874,8 +874,8 @@
   {
    "id": "3e40ddbe2ce8e815baea",
    "type": "text",
-   "x": 332.0,
-   "y": 99.62,
+   "x": 343.98,
+   "y": 99.61,
    "width": 252,
    "height": 18.4,
    "angle": 0,
@@ -912,8 +912,8 @@
   {
    "id": "9697369122b226494ff1",
    "type": "text",
-   "x": 332.0,
-   "y": 126.03,
+   "x": 343.98,
+   "y": 126.01,
    "width": 252,
    "height": 49.95,
    "angle": 0,
@@ -950,8 +950,8 @@
   {
    "id": "dc2821ba90191377c79d",
    "type": "rectangle",
-   "x": 632.0,
-   "y": 48.03,
+   "x": 643.98,
+   "y": 48.01,
    "width": 284,
    "height": 143.95,
    "angle": 0,
@@ -986,8 +986,8 @@
   {
    "id": "323dba3e5d46fd0c44df",
    "type": "ellipse",
-   "x": 744.0,
-   "y": 0.03,
+   "x": 755.98,
+   "y": 0.01,
    "width": 60,
    "height": 60,
    "angle": 0,
@@ -1015,8 +1015,8 @@
   {
    "id": "a2bad5002a9826ba6b8d",
    "type": "text",
-   "x": 648.0,
-   "y": 64.03,
+   "x": 659.98,
+   "y": 64.01,
    "width": 252,
    "height": 27.6,
    "angle": 0,
@@ -1053,8 +1053,8 @@
   {
    "id": "ac02c28b70ad009f4afc",
    "type": "text",
-   "x": 648.0,
-   "y": 99.62,
+   "x": 659.98,
+   "y": 99.61,
    "width": 252,
    "height": 18.4,
    "angle": 0,
@@ -1091,8 +1091,8 @@
   {
    "id": "3c990de472a827ce9ba0",
    "type": "text",
-   "x": 648.0,
-   "y": 126.03,
+   "x": 659.98,
+   "y": 126.01,
    "width": 252,
    "height": 49.95,
    "angle": 0,
@@ -1129,10 +1129,10 @@
   {
    "id": "356f30c74f184da8851c",
    "type": "rectangle",
-   "x": 123.0,
-   "y": 591.52,
+   "x": 130.98,
+   "y": 606.89,
    "width": 284,
-   "height": 143.95,
+   "height": 162.35,
    "angle": 0,
    "strokeColor": "#7f97e6",
    "backgroundColor": "#0b1750",
@@ -1173,8 +1173,8 @@
   {
    "id": "2342fafa33ef6d00625e",
    "type": "text",
-   "x": 139.0,
-   "y": 607.52,
+   "x": 146.98,
+   "y": 622.89,
    "width": 252,
    "height": 27.6,
    "angle": 0,
@@ -1198,8 +1198,8 @@
    "updated": 1,
    "link": null,
    "locked": false,
-   "text": "WhatsApp",
-   "originalText": "WhatsApp",
+   "text": "Twilio",
+   "originalText": "Twilio",
    "fontSize": 24,
    "fontFamily": 7,
    "textAlign": "center",
@@ -1211,10 +1211,10 @@
   {
    "id": "d4892e410289b0878adf",
    "type": "text",
-   "x": 139.0,
-   "y": 643.12,
+   "x": 146.98,
+   "y": 658.49,
    "width": 252,
-   "height": 18.4,
+   "height": 36.8,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -1236,8 +1236,8 @@
    "updated": 1,
    "link": null,
    "locked": false,
-   "text": "[External Software System]",
-   "originalText": "[External Software System]",
+   "text": "[External Software System:\nWhatsApp and SMS]",
+   "originalText": "[External Software System: WhatsApp and SMS]",
    "fontSize": 16,
    "fontFamily": 7,
    "textAlign": "center",
@@ -1249,8 +1249,8 @@
   {
    "id": "758e1cd4fd595c3d4487",
    "type": "text",
-   "x": 139.0,
-   "y": 669.52,
+   "x": 146.98,
+   "y": 703.29,
    "width": 252,
    "height": 49.95,
    "angle": 0,
@@ -1274,8 +1274,8 @@
    "updated": 1,
    "link": null,
    "locked": false,
-   "text": "Planned: customer chats\nthrough Meta's Cloud API",
-   "originalText": "Planned: customer chats through Meta's Cloud API",
+   "text": "WhatsApp chats both ways,\none-way SMS notices",
+   "originalText": "WhatsApp chats both ways, one-way SMS notices",
    "fontSize": 18.5,
    "fontFamily": 6,
    "textAlign": "center",
@@ -1287,10 +1287,10 @@
   {
    "id": "ef394423dca5557709aa",
    "type": "arrow",
-   "x": 227.59,
-   "y": 195.04,
-   "width": 120.07,
-   "height": 113.37,
+   "x": 231.12,
+   "y": 195.29,
+   "width": 119.01,
+   "height": 112.56,
    "angle": 0,
    "strokeColor": "#a3b5ee",
    "backgroundColor": "transparent",
@@ -1323,12 +1323,12 @@
      0.0
     ],
     [
-     48.41,
-     56.46
+     49.86,
+     56.0
     ],
     [
-     120.07,
-     113.37
+     119.01,
+     112.56
     ]
    ],
    "lastCommittedPoint": null,
@@ -1337,8 +1337,8 @@
     "focus": 0,
     "gap": 5,
     "fixedPoint": [
-     0.8014,
-     1.0213
+     0.8139,
+     1.0232
     ]
    },
    "endBinding": {
@@ -1346,8 +1346,8 @@
     "focus": 0,
     "gap": 5,
     "fixedPoint": [
-     0.1115,
-     -0.0156
+     0.0674,
+     -0.0143
     ]
    },
    "startArrowhead": null,
@@ -1357,8 +1357,8 @@
   {
    "id": "3a2bfbd91531ae43ff24",
    "type": "text",
-   "x": 212.83,
-   "y": 231.95,
+   "x": 217.81,
+   "y": 231.74,
    "width": 126.34,
    "height": 39.1,
    "angle": 0,
@@ -1393,10 +1393,10 @@
   {
    "id": "d09083b6f8ae435fa16c",
    "type": "arrow",
-   "x": 582.9,
-   "y": 482.37,
-   "width": 67.1,
-   "height": 92.71,
+   "x": 609.63,
+   "y": 507.29,
+   "width": 63.35,
+   "height": 92.16,
    "angle": 0,
    "strokeColor": "#a3b5ee",
    "backgroundColor": "transparent",
@@ -1429,12 +1429,12 @@
      0.0
     ],
     [
-     67.1,
-     47.13
+     63.35,
+     46.77
     ],
     [
-     55.29,
-     92.71
+     49.23,
+     92.16
     ]
    ],
    "lastCommittedPoint": null,
@@ -1443,8 +1443,8 @@
     "focus": 0,
     "gap": 5,
     "fixedPoint": [
-     0.9398,
-     1.0142
+     0.9812,
+     1.0143
     ]
    },
    "endBinding": {
@@ -1452,8 +1452,8 @@
     "focus": 0,
     "gap": 5,
     "fixedPoint": [
-     0.5816,
-     -0.0235
+     0.5982,
+     -0.0246
     ]
    },
    "startArrowhead": null,
@@ -1463,8 +1463,8 @@
   {
    "id": "eca4f8c05de210741592",
    "type": "text",
-   "x": 564.71,
-   "y": 509.95,
+   "x": 587.69,
+   "y": 534.51,
    "width": 170.58,
    "height": 39.1,
    "angle": 0,
@@ -1499,10 +1499,10 @@
   {
    "id": "46b1b774171392c1d0ad",
    "type": "arrow",
-   "x": 603.99,
-   "y": 440.7,
-   "width": 302.51,
-   "height": 134.39,
+   "x": 619.05,
+   "y": 456.44,
+   "width": 306.01,
+   "height": 142.94,
    "angle": 0,
    "strokeColor": "#a3b5ee",
    "backgroundColor": "transparent",
@@ -1535,20 +1535,20 @@
      0.0
     ],
     [
-     235.77,
-     72.19
+     241.78,
+     80.03
     ],
     [
-     290.01,
-     88.8
+     294.93,
+     97.62
     ],
     [
-     296.26,
-     111.6
+     300.47,
+     120.28
     ],
     [
-     302.51,
-     134.39
+     306.01,
+     142.94
     ]
    ],
    "lastCommittedPoint": null,
@@ -1557,8 +1557,8 @@
     "focus": 0,
     "gap": 5,
     "fixedPoint": [
-     1.014,
-     0.7675
+     1.0143,
+     0.752
     ]
    },
    "endBinding": {
@@ -1566,8 +1566,8 @@
     "focus": 0,
     "gap": 5,
     "fixedPoint": [
-     0.4137,
-     -0.0234
+     0.4228,
+     -0.025
     ]
    },
    "startArrowhead": null,
@@ -1577,8 +1577,8 @@
   {
    "id": "8394ec6ccfd9163f4483",
    "type": "text",
-   "x": 818.33,
-   "y": 509.95,
+   "x": 838.31,
+   "y": 534.51,
    "width": 151.33,
    "height": 39.1,
    "angle": 0,
@@ -1613,10 +1613,10 @@
   {
    "id": "e8d2b89d6a151a8d702e",
    "type": "arrow",
-   "x": 458.0,
-   "y": 196.03,
-   "width": 0.0,
-   "height": 110.71,
+   "x": 470.63,
+   "y": 196.33,
+   "width": 1.05,
+   "height": 109.92,
    "angle": 0,
    "strokeColor": "#a3b5ee",
    "backgroundColor": "transparent",
@@ -1649,12 +1649,12 @@
      0.0
     ],
     [
-     0.0,
-     55.47
+     0.35,
+     54.96
     ],
     [
-     0.0,
-     110.71
+     1.05,
+     109.92
     ]
    ],
    "lastCommittedPoint": null,
@@ -1663,8 +1663,8 @@
     "focus": 0,
     "gap": 5,
     "fixedPoint": [
-     0.5,
-     1.0281
+     0.5023,
+     1.0304
     ]
    },
    "endBinding": {
@@ -1672,8 +1672,8 @@
     "focus": 0,
     "gap": 5,
     "fixedPoint": [
-     0.5,
-     -0.0255
+     0.4954,
+     -0.0225
     ]
    },
    "startArrowhead": null,
@@ -1683,8 +1683,8 @@
   {
    "id": "ad77d7c1bb18a28ff31a",
    "type": "text",
-   "x": 399.92,
-   "y": 222.18,
+   "x": 412.9,
+   "y": 221.96,
    "width": 116.16,
    "height": 58.65,
    "angle": 0,
@@ -1719,10 +1719,10 @@
   {
    "id": "91d052e0e682dfb41891",
    "type": "arrow",
-   "x": 727.73,
-   "y": 195.65,
-   "width": 124.15,
-   "height": 114.13,
+   "x": 740.15,
+   "y": 195.96,
+   "width": 121.56,
+   "height": 117.78,
    "angle": 0,
    "strokeColor": "#a3b5ee",
    "backgroundColor": "transparent",
@@ -1755,12 +1755,12 @@
      0.0
     ],
     [
-     -25.73,
-     55.85
+     -25.17,
+     55.33
     ],
     [
-     -124.15,
-     114.13
+     -121.56,
+     117.78
     ]
    ],
    "lastCommittedPoint": null,
@@ -1769,8 +1769,8 @@
     "focus": 0,
     "gap": 5,
     "fixedPoint": [
-     0.3371,
-     1.0255
+     0.3386,
+     1.0278
     ]
    },
    "endBinding": {
@@ -1778,8 +1778,8 @@
     "focus": 0,
     "gap": 5,
     "fixedPoint": [
-     1.0126,
-     -0.0075
+     1.0127,
+     0.0161
     ]
    },
    "startArrowhead": null,
@@ -1789,8 +1789,8 @@
   {
    "id": "22e5da7b31dca922c1ba",
    "type": "text",
-   "x": 633.89,
-   "y": 231.95,
+   "x": 646.87,
+   "y": 231.74,
    "width": 136.22,
    "height": 39.1,
    "angle": 0,
@@ -1825,10 +1825,10 @@
   {
    "id": "1a33ebce39db3bd61fa4",
    "type": "arrow",
-   "x": 366.97,
-   "y": 588.95,
-   "width": 84.39,
-   "height": 104.86,
+   "x": 398.28,
+   "y": 604.37,
+   "width": 74.7,
+   "height": 95.42,
    "angle": 0,
    "strokeColor": "#a3b5ee",
    "backgroundColor": "transparent",
@@ -1861,12 +1861,12 @@
      0.0
     ],
     [
-     81.03,
-     -59.45
+     74.7,
+     -50.31
     ],
     [
-     84.39,
-     -104.86
+     74.7,
+     -95.42
     ]
    ],
    "lastCommittedPoint": null,
@@ -1875,8 +1875,8 @@
     "focus": 0,
     "gap": 5,
     "fixedPoint": [
-     0.8591,
-     -0.0179
+     0.9412,
+     -0.0155
     ]
    },
    "endBinding": {
@@ -1884,8 +1884,8 @@
     "focus": 0,
     "gap": 5,
     "fixedPoint": [
-     0.4766,
-     1.0244
+     0.5,
+     1.0228
     ]
    },
    "startArrowhead": null,
@@ -1895,9 +1895,9 @@
   {
    "id": "e4890a8c6a93ab889e85",
    "type": "text",
-   "x": 378.15,
-   "y": 509.95,
-   "width": 139.71,
+   "x": 404.38,
+   "y": 534.51,
+   "width": 137.21,
    "height": 39.1,
    "angle": 0,
    "strokeColor": "#ffffff",
@@ -1918,8 +1918,8 @@
    "updated": 1,
    "link": null,
    "locked": false,
-   "text": "Forwards customer\nchats to (planned)",
-   "originalText": "Forwards customer chats to (planned)",
+   "text": "Forwards\nWhatsApp chats to",
+   "originalText": "Forwards WhatsApp chats to",
    "fontSize": 17,
    "fontFamily": 7,
    "textAlign": "center",
@@ -1931,10 +1931,10 @@
   {
    "id": "2ba81543d67453c31aa5",
    "type": "arrow",
-   "x": 332.47,
-   "y": 482.36,
-   "width": 67.47,
-   "height": 104.93,
+   "x": 336.34,
+   "y": 507.29,
+   "width": 63.36,
+   "height": 95.28,
    "angle": 0,
    "strokeColor": "#a3b5ee",
    "backgroundColor": "transparent",
@@ -1967,12 +1967,12 @@
      0.0
     ],
     [
-     -67.47,
-     47.14
+     -63.36,
+     46.77
     ],
     [
-     -67.47,
-     104.93
+     -63.36,
+     95.28
     ]
    ],
    "lastCommittedPoint": null,
@@ -1981,8 +1981,8 @@
     "focus": 0,
     "gap": 5,
     "fixedPoint": [
-     0.058,
-     1.0141
+     0.0189,
+     1.0143
     ]
    },
    "endBinding": {
@@ -1991,7 +1991,7 @@
     "gap": 5,
     "fixedPoint": [
      0.5,
-     -0.0294
+     -0.0266
     ]
    },
    "startArrowhead": null,
@@ -2001,9 +2001,9 @@
   {
    "id": "3ddd7833d3072857d78a",
    "type": "text",
-   "x": 198.05,
-   "y": 509.95,
-   "width": 133.89,
+   "x": 187.92,
+   "y": 534.51,
+   "width": 170.12,
    "height": 39.1,
    "angle": 0,
    "strokeColor": "#ffffff",
@@ -2024,8 +2024,8 @@
    "updated": 1,
    "link": null,
    "locked": false,
-   "text": "Replies to chats\nthrough (planned)",
-   "originalText": "Replies to chats through (planned)",
+   "text": "Replies on WhatsApp\nand sends SMS through",
+   "originalText": "Replies on WhatsApp and sends SMS through",
    "fontSize": 17,
    "fontFamily": 7,
    "textAlign": "center",
@@ -2037,10 +2037,10 @@
   {
    "id": "c76ccb6dae43d1966ad8",
    "type": "arrow",
-   "x": 142.0,
-   "y": 196.36,
-   "width": 54.24,
-   "height": 391.68,
+   "x": 139.74,
+   "y": 196.39,
+   "width": 46.48,
+   "height": 407.05,
    "angle": 0,
    "strokeColor": "#a3b5ee",
    "backgroundColor": "transparent",
@@ -2073,20 +2073,20 @@
      0.0
     ],
     [
-     0.0,
-     99.57
+     -2.38,
+     105.59
     ],
     [
-     0.0,
-     199.14
+     -4.76,
+     211.18
     ],
     [
-     33.0,
-     356.64
+     25.24,
+     381.22
     ],
     [
-     54.24,
-     391.68
+     41.73,
+     407.05
     ]
    ],
    "lastCommittedPoint": null,
@@ -2095,8 +2095,8 @@
     "focus": 0,
     "gap": 5,
     "fixedPoint": [
-     0.5,
-     1.0304
+     0.4921,
+     1.0308
     ]
    },
    "endBinding": {
@@ -2104,8 +2104,8 @@
     "focus": 0,
     "gap": 5,
     "fixedPoint": [
-     0.2579,
-     -0.0242
+     0.1778,
+     -0.0212
     ]
    },
    "startArrowhead": null,
@@ -2115,10 +2115,10 @@
   {
    "id": "0e0c540cbcae99346b57",
    "type": "text",
-   "x": 70.96,
-   "y": 375.95,
-   "width": 142.09,
-   "height": 39.1,
+   "x": 63.66,
+   "y": 378.25,
+   "width": 142.65,
+   "height": 58.65,
    "angle": 0,
    "strokeColor": "#ffffff",
    "backgroundColor": "transparent",
@@ -2138,8 +2138,8 @@
    "updated": 1,
    "link": null,
    "locked": false,
-   "text": "Chats with Musha\nLiving on (planned)",
-   "originalText": "Chats with Musha Living on (planned)",
+   "text": "Chats on WhatsApp\nand gets SMS\nnotices from",
+   "originalText": "Chats on WhatsApp and gets SMS notices from",
    "fontSize": 17,
    "fontFamily": 7,
    "textAlign": "center",
@@ -2151,8 +2151,8 @@
   {
    "id": "1ea9280c6945e3b71304",
    "type": "text",
-   "x": 0.0,
-   "y": 787.96,
+   "x": -0.02,
+   "y": 812.53,
    "width": 36.15,
    "height": 25.3,
    "angle": 0,
@@ -2187,8 +2187,8 @@
   {
    "id": "3de1e9e10f591f09780e",
    "type": "rectangle",
-   "x": 6.0,
-   "y": 835.96,
+   "x": 5.98,
+   "y": 860.53,
    "width": 34,
    "height": 18,
    "angle": 0,
@@ -2216,8 +2216,8 @@
   {
    "id": "280c0f9a198c9035acce",
    "type": "ellipse",
-   "x": 15.0,
-   "y": 821.96,
+   "x": 14.98,
+   "y": 846.53,
    "width": 16,
    "height": 16,
    "angle": 0,
@@ -2243,8 +2243,8 @@
   {
    "id": "82893bc0d8e6fdd18d60",
    "type": "text",
-   "x": 56.0,
-   "y": 829.19,
+   "x": 55.98,
+   "y": 853.75,
    "width": 50.42,
    "height": 19.55,
    "angle": 0,
@@ -2279,8 +2279,8 @@
   {
    "id": "7ce8e5609a7703e41ddd",
    "type": "rectangle",
-   "x": 134.42,
-   "y": 823.96,
+   "x": 134.4,
+   "y": 848.53,
    "width": 46,
    "height": 30,
    "angle": 0,
@@ -2308,8 +2308,8 @@
   {
    "id": "477c26670a75a55dcb3d",
    "type": "text",
-   "x": 190.42,
-   "y": 829.19,
+   "x": 190.4,
+   "y": 853.75,
    "width": 122.48,
    "height": 19.55,
    "angle": 0,
@@ -2344,8 +2344,8 @@
   {
    "id": "8fed71b62ee00ebae18f",
    "type": "rectangle",
-   "x": 340.91,
-   "y": 823.96,
+   "x": 340.89,
+   "y": 848.53,
    "width": 46,
    "height": 30,
    "angle": 0,
@@ -2373,8 +2373,8 @@
   {
    "id": "4f3a126e8d72a1959a7f",
    "type": "text",
-   "x": 396.91,
-   "y": 829.19,
+   "x": 396.89,
+   "y": 853.75,
    "width": 186.18,
    "height": 19.55,
    "angle": 0,
@@ -2409,8 +2409,8 @@
   {
    "id": "25f65cccfead355bf5bb",
    "type": "arrow",
-   "x": 611.09,
-   "y": 838.96,
+   "x": 611.07,
+   "y": 863.53,
    "width": 46.0,
    "height": 0.0,
    "angle": 0,
@@ -2452,8 +2452,8 @@
   {
    "id": "ed449893be92bc5040e1",
    "type": "text",
-   "x": 667.09,
-   "y": 829.19,
+   "x": 667.07,
+   "y": 853.75,
    "width": 90.93,
    "height": 19.55,
    "angle": 0,

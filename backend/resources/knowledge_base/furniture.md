@@ -30,3 +30,40 @@ A colleague arranges every delivery. Never promise one in a reply.
 - 3 or more damaged panels, or a damaged frame: we deliver a full replacement.
 - Wrong finish delivered: we exchange it for the right finish.
 To arrange anything, we need the order number, the model, and the part numbers of damaged panels. A photo helps.
+
+## Prices
+Prices in USD, including VAT, the same for every finish. The ZiG price follows our shop rate of the day.
+- MF-W2 2-door wardrobe: USD 189
+- MF-W3 3-door wardrobe with 2 drawers: USD 279
+- MF-TV TV stand: USD 129
+- MF-BK 5-shelf bookcase: USD 99
+Lay-by is available on every model over USD 100.
+
+## Sizes and weights
+Sizes are width x depth x height.
+- MF-W2: 90 x 55 x 180 cm, 48 kg, in 2 boxes.
+- MF-W3: 135 x 55 x 200 cm, 72 kg, in 3 boxes.
+- MF-TV: 160 x 40 x 50 cm, 30 kg, in 1 box.
+- MF-BK: 80 x 30 x 176 cm, 28 kg, in 1 box.
+The biggest box is 205 cm long, so check that it fits through the door and the stairs.
+
+## How much the shelves hold
+- Wardrobe shelves: 20 kg each. The hanging rail: 30 kg.
+- TV stand top: 50 kg, enough for a 65 inch TV. The inside shelf: 15 kg.
+- Bookcase shelves: 15 kg each.
+Put heavy things on the lowest shelves.
+
+## Finishes and care
+- Natural pine is light and shows the wood grain. Mukwa is a darker Zimbabwean hardwood veneer, reddish brown. White and black are smooth painted finishes.
+- Clean with a soft, slightly damp cloth, then dry it. No bleach, no polish with silicone.
+- Keep the furniture out of strong sun, which fades the natural pine and mukwa over time.
+- Keep it off wet floors. Water damage is not covered by the warranty.
+
+## Assembly service
+We assemble furniture in Harare, Chitungwiza, and Bulawayo, on the day of delivery or within 2 business days.
+- MF-W2 or MF-W3: USD 20
+- MF-TV or MF-BK: USD 10
+The technician also fixes the wardrobe or bookcase to the wall. A colleague books every assembly.
+
+## Custom sizes and colours
+We only make the four models in the four finishes. We do not make custom sizes or colours, and we do not sell spare panels in other finishes.

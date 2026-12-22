@@ -27,10 +27,10 @@ def list_for_user(user_id: int) -> dict:
         subject = ticket["subject"] or "(no subject)"
         if alert["state"] == "overdue":
             title, kind = f"SLA breached: #{ticket['id']} {subject}", "sla-breached"
-            detail = f"{label.capitalize()} target passed - {ticket['customer_email']}"
+            detail = f"{label.capitalize()} target passed - {ticket['customer_email'] or ticket.get('customer_phone') or ''}"
         else:
             title, kind = f"SLA at risk: #{ticket['id']} {subject}", "sla-at-risk"
-            detail = f"{label.capitalize()} target nearly used - {ticket['customer_email']}"
+            detail = f"{label.capitalize()} target nearly used - {ticket['customer_email'] or ticket.get('customer_phone') or ''}"
         alerts.append({"kind": kind, "title": title, "detail": detail, "link": f"/tickets/{ticket['id']}",
                        "at": alert["at"], "unread": seen is None or alert["at"] > seen})
     items = sorted(base["items"] + alerts, key=lambda item: item["at"], reverse=True)[:LIMIT]

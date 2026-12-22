@@ -141,6 +141,47 @@ interface Override extends Duration {
               <span matTextSuffix>%</span>
             </mat-form-field>
           </div>
+          <h3>Auto-close</h3>
+          <div class="target-row">
+            <p class="subtitle target-text">
+              Close answered tickets when the customer hasn't replied for this many days, and text them
+              if we have their number. 0 = never. Escalated tickets never close on their own.
+            </p>
+            <mat-form-field appearance="outline" subscriptSizing="dynamic" class="short">
+              <mat-label>Days</mat-label>
+              <input matInput type="number" min="0" max="90" [(ngModel)]="autoCloseDays" (ngModelChange)="touch()" />
+              <span matTextSuffix>days</span>
+            </mat-form-field>
+          </div>
+          <h3>Assignment</h3>
+          <div class="target-row">
+            <p class="subtitle target-text">
+              Give every escalated ticket to the least busy agent, online agents first.
+            </p>
+            <mat-slide-toggle [(ngModel)]="autoAssign" (ngModelChange)="touch()">Auto-assign</mat-slide-toggle>
+          </div>
+          <div class="target-row">
+            <p class="subtitle target-text">
+              Remind the assigned agent when they haven't been on the dashboard and nobody has answered
+              after this long.
+            </p>
+            <mat-form-field appearance="outline" subscriptSizing="dynamic" class="short">
+              <mat-label>Remind after</mat-label>
+              <input matInput type="number" min="5" max="240" [(ngModel)]="remindAfter" (ngModelChange)="touch()" />
+              <span matTextSuffix>min</span>
+            </mat-form-field>
+          </div>
+          <div class="target-row">
+            <p class="subtitle target-text">
+              Then move the ticket to the next agent if it is still waiting this long after the reminder.
+              0 = never.
+            </p>
+            <mat-form-field appearance="outline" subscriptSizing="dynamic" class="short">
+              <mat-label>Reassign after</mat-label>
+              <input matInput type="number" min="0" max="480" [(ngModel)]="reassignAfter" (ngModelChange)="touch()" />
+              <span matTextSuffix>min</span>
+            </mat-form-field>
+          </div>
           @if (!valid()) {
             <p class="form-error">{{ problem() }}</p>
           }
@@ -227,6 +268,10 @@ export class SlaSettings implements OnInit {
     close: { hours: 16, minutes: 0 },
   };
   protected atRisk = 75;
+  protected autoCloseDays = 7;
+  protected autoAssign = true;
+  protected remindAfter = 15;
+  protected reassignAfter = 30;
   protected newDay = '';
   protected newName = '';
 
@@ -245,6 +290,15 @@ export class SlaSettings implements OnInit {
     if (!open.length) return 'Open at least one day a week.';
     if (open.some((d) => !d.opens || !d.closes || d.opens >= d.closes)) return 'Opening time must be before closing time.';
     if (!(this.atRisk >= 10 && this.atRisk <= 99)) return 'The at-risk warning must be between 10 and 99 %.';
+    if (!(Number.isInteger(Number(this.autoCloseDays)) && this.autoCloseDays >= 0 && this.autoCloseDays <= 90)) {
+      return 'Auto-close must be a whole number of days from 0 to 90.';
+    }
+    if (!(Number.isInteger(Number(this.remindAfter)) && this.remindAfter >= 5 && this.remindAfter <= 240)) {
+      return 'Remind after must be a whole number of minutes from 5 to 240.';
+    }
+    if (!(Number.isInteger(Number(this.reassignAfter)) && this.reassignAfter >= 0 && this.reassignAfter <= 480)) {
+      return 'Reassign after must be a whole number of minutes from 0 to 480.';
+    }
     return '';
   });
   protected readonly valid = computed(() => !this.problem());
@@ -287,7 +341,11 @@ export class SlaSettings implements OnInit {
     const business_hours = this.week()
       .filter((d) => d.open)
       .map((d) => ({ weekday: d.weekday, opens: d.opens, closes: d.closes }));
-    this.api.saveSlaRules({ at_risk_percent: Number(this.atRisk), business_hours, targets }).subscribe({
+    this.api.saveSlaRules({
+      at_risk_percent: Number(this.atRisk), auto_close_days: Number(this.autoCloseDays),
+      auto_assign: this.autoAssign, remind_after_minutes: Number(this.remindAfter),
+      reassign_after_minutes: Number(this.reassignAfter), business_hours, targets,
+    }).subscribe({
       next: (rules) => {
         this.fill(rules);
         this.saving.set(false);
@@ -326,6 +384,10 @@ export class SlaSettings implements OnInit {
     this.sections.set(rules.sections);
     this.holidays.set(rules.holidays);
     this.atRisk = rules.at_risk_percent;
+    this.autoCloseDays = rules.auto_close_days;
+    this.autoAssign = rules.auto_assign;
+    this.remindAfter = rules.remind_after_minutes;
+    this.reassignAfter = rules.reassign_after_minutes;
     for (const target of rules.targets) {
       if (target.section === null) this.defaults[target.clock] = toDuration(target.minutes);
     }

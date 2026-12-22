@@ -21,6 +21,7 @@ class UserOut(BaseModel):
     active: bool
     created_at: datetime
     updated_at: datetime
+    last_seen_at: datetime | None = None  # presence, for auto-assignment
 
 
 class TokenResponse(BaseModel):
@@ -81,6 +82,12 @@ class SlaTargetIn(BaseModel):
 
 class SlaRulesIn(BaseModel):
     at_risk_percent: int = Field(ge=10, le=99)
+    # Close answered tickets after this many days without a customer reply; 0 = never.
+    auto_close_days: int | None = Field(default=None, ge=0, le=90)
+    # Escalated tickets: give them to an agent, remind an away agent, then move the ticket on.
+    auto_assign: bool | None = None
+    remind_after_minutes: int | None = Field(default=None, ge=5, le=240)
+    reassign_after_minutes: int | None = Field(default=None, ge=0, le=480)
     business_hours: list[BusinessHoursIn] = Field(max_length=7)
     targets: list[SlaTargetIn] = Field(min_length=3, max_length=100)
 
@@ -88,3 +95,7 @@ class SlaRulesIn(BaseModel):
 class HolidayIn(BaseModel):
     day: date
     name: str = Field(min_length=1, max_length=80)
+
+
+class AssigneeIn(BaseModel):
+    user_id: int | None = None

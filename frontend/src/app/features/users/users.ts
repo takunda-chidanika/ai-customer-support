@@ -51,6 +51,14 @@ import { TableSearch } from '../../shared/table-search';
             <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
             <td mat-cell *matCellDef="let u"><app-status-badge [status]="u.active ? 'active' : 'disabled'" /></td>
           </ng-container>
+          <ng-container matColumnDef="last_seen_at">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Last seen</th>
+            <td mat-cell *matCellDef="let u">
+              <span class="presence" [class.presence-online]="online(u)">
+                <span class="presence-dot" aria-hidden="true"></span>{{ seen(u) }}
+              </span>
+            </td>
+          </ng-container>
           <ng-container matColumnDef="created_at">
             <th mat-header-cell *matHeaderCellDef mat-sort-header>Created</th>
             <td mat-cell *matCellDef="let u">{{ u.created_at | date: 'mediumDate' }}</td>
@@ -80,7 +88,21 @@ export class Users implements OnInit {
   private readonly sort = viewChild(MatSort);
   private readonly paginator = viewChild(MatPaginator);
 
-  protected readonly columns = ['full_name', 'email', 'role', 'active', 'created_at'];
+  protected readonly columns = ['full_name', 'email', 'role', 'active', 'last_seen_at', 'created_at'];
+
+  /** On the dashboard in the last 15 minutes: what auto-assignment counts as online. */
+  online(user: User): boolean {
+    return !!user.last_seen_at && Date.now() - new Date(user.last_seen_at).getTime() < 15 * 60_000;
+  }
+
+  seen(user: User): string {
+    if (!user.last_seen_at) return 'Never';
+    if (this.online(user)) return 'Online';
+    const minutes = Math.round((Date.now() - new Date(user.last_seen_at).getTime()) / 60_000);
+    if (minutes < 60) return `${minutes} min ago`;
+    const hours = Math.round(minutes / 60);
+    return hours < 48 ? `${hours} h ago` : `${Math.round(hours / 24)} days ago`;
+  }
   protected readonly dataSource = new MatTableDataSource<User>([]);
   protected readonly loading = signal(true);
 

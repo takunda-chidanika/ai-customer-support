@@ -1,0 +1,14 @@
+{
+  "welcome": "Hi, welcome to Musha Living - solar kits and flat-pack furniture. Pick a question below or just type yours.",
+  "button": "See questions",
+  "items": [
+    {"id": "solar_fit", "title": "Which solar kit?", "description": "Lights, TV, laptop - which kit fits my home", "question": "Which solar kit is right for my home?"},
+    {"id": "solar_price", "title": "Solar kit prices", "description": "Prices and what comes in each kit", "question": "How much are your solar kits and what comes in each?"},
+    {"id": "furniture", "title": "Furniture & assembly", "description": "What we sell and how easy it is to put together", "question": "What furniture do you sell and is it hard to assemble?"},
+    {"id": "delivery", "title": "Delivery & cost", "description": "Towns we deliver to, how long it takes, the cost", "question": "Do you deliver to my town, how long does it take and what does it cost?"},
+    {"id": "payment", "title": "Ways to pay", "description": "EcoCash, InnBucks, OneMoney, ZIPIT, bank or cash", "question": "What payment options do you have?"},
+    {"id": "returns", "title": "Returns & warranty", "description": "Returning an item and what the warranty covers", "question": "What is your returns and warranty policy?"},
+    {"id": "track", "title": "Track my order", "description": "Where my order is and when it arrives", "question": "Where is my order?"},
+    {"id": "human", "title": "Talk to a person", "description": "A colleague replies here in business hours", "question": null}
+  ]
+}

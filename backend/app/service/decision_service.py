@@ -1,9 +1,13 @@
+import logging
+
 from app.ai.classifier_agent import classify
 from app.ai.support_agent import write_reply
-from app.dto.ai_dtos import Decision
+from app.dto.ai_dtos import HANDOFF_RULES, Classification, Decision
 from app.security.reply_safety import looks_like_injection, unsafe_reason
 from app.service.replacement_rules import CUSTOMER_STEPS, resolve_issue
 from app.config.settings import settings
+
+logger = logging.getLogger(__name__)
 
 FALLBACK_ACKNOWLEDGEMENT = (
     "Hi,\n\nThank you for your message. A colleague will reply within one business day.\n\n"
@@ -15,8 +19,8 @@ def decide(thread: str, has_attachments: bool = False) -> Decision:
     """Run the AI steps for one email thread. The models propose, this function decides."""
     classification = classify(thread)
 
-    def escalate(reason: str, proposed_action: str | None = None) -> Decision:
-        acknowledgement = classification.acknowledgement
+    def escalate(reason: str, proposed_action: str | None = None, reply: str | None = None) -> Decision:
+        acknowledgement = reply or classification.acknowledgement
         if unsafe_reason(acknowledgement):
             # The note is model-written from the customer's email; don't let it carry their text.
             acknowledgement = FALLBACK_ACKNOWLEDGEMENT
@@ -33,6 +37,10 @@ def decide(thread: str, has_attachments: bool = False) -> Decision:
     if looks_like_injection(thread):
         return escalate("The email contains instructions aimed at the system")
     if classification.needs_human:
+        if classification.rule in HANDOFF_RULES:
+            # A request only a colleague can handle (a refund, a cancellation...): still answer
+            # any general question in it, then hand over.
+            return escalate(classification.reason, reply=handoff_reply(thread, classification))
         return escalate(classification.reason)
 
     answer = write_reply(thread, classification.section)
@@ -56,3 +64,17 @@ def decide(thread: str, has_attachments: bool = False) -> Decision:
         reply=answer.reply,
         reason=answer.reasoning,
     )
+
+
+def handoff_reply(thread: str, classification: Classification) -> str | None:
+    """The answer to the general part of the message plus a hand-over note, or None to use the
+    classifier's acknowledgement. Never raises: a failure falls back to the acknowledgement."""
+    try:
+        answer = write_reply(thread, classification.section, handoff_reason=classification.reason)
+    except Exception:
+        logger.exception("Could not write the hand-over reply")
+        return None
+    if (not answer.reply.strip() or not answer.enough_information or answer.promises_an_action
+            or unsafe_reason(answer.reply)):
+        return None
+    return answer.reply
