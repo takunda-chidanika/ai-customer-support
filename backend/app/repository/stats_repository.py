@@ -6,6 +6,15 @@ QUERIES = {
     "tickets": """
         select count(*) filter (where status = 'escalated') as escalated,
                count(*) filter (where status = 'closed' and closed_at > now() - interval '7 days') as closed_week
+        from tickets where kind = 'ticket'
+    """,
+    "enquiries": """
+        select count(*) filter (where created_at > now() - interval '7 days') as week,
+               count(*) filter (where kind = 'enquiry' and created_at > now() - interval '7 days'
+                                and status in ('answered', 'closed')) as answered_week,
+               count(*) filter (where kind = 'ticket' and created_at > now() - interval '7 days') as became_tickets,
+               count(*) filter (where kind = 'enquiry' and closed_reason = 'expired'
+                                and closed_at > now() - interval '7 days') as auto_closed
         from tickets
     """,
     "events": """

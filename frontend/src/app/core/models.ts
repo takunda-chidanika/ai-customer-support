@@ -8,6 +8,16 @@ export interface User {
   active: boolean;
   created_at: string;
   updated_at: string;
+  last_seen_at?: string | null;
+}
+
+/** A colleague a ticket can be given to. */
+export interface Assignee {
+  id: number;
+  full_name: string;
+  email: string;
+  open_count: number;
+  online: boolean;
 }
 
 export interface TokenResponse {
@@ -27,9 +37,15 @@ export interface SupportEvent {
 
 export interface Ticket {
   id: number;
-  gmail_thread_id: string;
+  gmail_thread_id: string | null;
+  channel: 'email' | 'whatsapp';
+  kind: 'enquiry' | 'ticket';
   subject: string;
   customer_email: string;
+  customer_phone?: string | null;
+  closed_reason?: 'colleague' | 'expired' | null;
+  reply_window_open?: boolean;
+  sms?: SmsNotification[];
   category: string | null;
   status: string;
   proposed_action: string | null;
@@ -41,6 +57,9 @@ export interface Ticket {
   escalated_at?: string | null;
   sla?: SlaClock | null;
   sla_clocks?: SlaClock[];
+  assigned_to?: number | null;
+  assigned_to_name?: string | null;
+  assigned_at?: string | null;
 }
 
 export type SlaClockName = 'first_response' | 'pickup' | 'close';
@@ -67,8 +86,27 @@ export interface Message {
   created_at: string;
   sent_by_name?: string | null;
   source: 'customer' | 'assistant' | 'dashboard' | 'gmail';
+  channel?: 'email' | 'whatsapp';
+  delivery_status?: string | null;
   gmail_thread_id?: string | null;
+  attachments?: Attachment[];
 }
+
+/** A file that came with a message or that a colleague sent. */
+export interface Attachment {
+  id: number;
+  filename: string;
+  content_type: string;
+  size_bytes: number;
+  /** Staff-only description of a customer photo. Never sent to the customer. */
+  ai_note: string | null;
+  ai_note_status: 'pending' | 'done' | 'failed' | 'skipped' | null;
+}
+
+/** What the reply box accepts: the same list the server checks. */
+export const ACCEPTED_FILES = 'image/jpeg,image/png,image/webp,image/heic,application/pdf,video/mp4,video/3gpp,audio/ogg';
+export const MAX_FILE_MB = 16;
+export const MAX_REPLY_FILES = 5;
 
 export interface Entry {
   id: number;
@@ -101,6 +139,8 @@ export interface Analytics {
   days: number;
   kpis: {
     tickets: number;
+    enquiries: number;
+    real_tickets: number;
     emails_handled: number;
     answered_by_ai: number;
     needed_person: number;
@@ -122,6 +162,7 @@ export interface Analytics {
   hourly: { hour: number; emails: number }[];
   by_category: NameValue[];
   by_status: NameValue[];
+  by_channel: NameValue[];
   proposed_actions: NameValue[];
   events: NameValue[];
   top_customers: NameValue[];
@@ -171,6 +212,10 @@ export interface SlaTarget {
 
 export interface SlaRules {
   at_risk_percent: number;
+  auto_close_days: number;
+  auto_assign: boolean;
+  remind_after_minutes: number;
+  reassign_after_minutes: number;
   updated_at: string;
   business_hours: BusinessHours[];
   holidays: Holiday[];
@@ -198,7 +243,7 @@ export interface AuditPage {
 }
 
 export interface AppNotification {
-  kind: 'escalation' | 'customer-reply' | 'failed' | 'sla-at-risk' | 'sla-breached';
+  kind: 'escalation' | 'assigned' | 'customer-reply' | 'failed' | 'sla-at-risk' | 'sla-breached';
   title: string;
   detail: string;
   link: string;
@@ -222,4 +267,23 @@ export interface StatCard {
   note: string;
   tone: 'default' | 'alert' | 'danger';
   kind: 'count' | 'ago';
+}
+
+export interface SmsNotification {
+  id: number;
+  kind: 'closed' | 'expired';
+  to_phone: string;
+  body: string;
+  status: string;
+  error: string | null;
+  created_at: string;
+}
+
+/** Who the ticket is with: their email, or their phone for WhatsApp. */
+export function customerOf(t: { customer_email: string; customer_phone?: string | null }): string {
+  return t.customer_email || t.customer_phone || '-';
+}
+
+export function isDemo(t: { gmail_thread_id: string | null }): boolean {
+  return (t.gmail_thread_id ?? '').startsWith('demo-');
 }

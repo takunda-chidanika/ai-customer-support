@@ -25,6 +25,7 @@ import { NotificationBell } from './notification-bell';
           <a routerLink="/dashboard" routerLinkActive="active"><mat-icon>insights</mat-icon>Dashboard</a>
           <a routerLink="/events" routerLinkActive="active"><mat-icon>bolt</mat-icon>Events</a>
           <a routerLink="/tickets" routerLinkActive="active"><mat-icon>forum</mat-icon>Tickets</a>
+          <a routerLink="/enquiries" routerLinkActive="active"><mat-icon>chat_bubble_outline</mat-icon>Enquiries</a>
           <a routerLink="/knowledge-base" routerLinkActive="active">
             <mat-icon>menu_book</mat-icon>Knowledge base
           </a>

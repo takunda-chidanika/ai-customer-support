@@ -42,6 +42,10 @@ backend/
 Needs Docker with Compose, a filled-in `backend/.env` (see `backend/.env.example`) and a root
 `.env` with the Postgres user, password and database (see `.env.example`).
 
+The easy way is `./start.sh`: it checks the env files, builds and starts everything, waits for
+the dashboard and prints the links. `./start.sh --tunnel` also starts the Cloudflare tunnel from
+`~/.cloudflared/config.yml` (for WhatsApp); `--stop`, `--status` and `--logs` do what they say.
+
 ```bash
 docker compose up -d --build                 # build and start everything
 ```
@@ -80,6 +84,60 @@ docker compose down                          # stop everything (data stays in th
 
 Run only one poller per inbox: stop the local `watchfiles` poller before starting the containers.
 
+## WhatsApp and SMS (Twilio)
+
+Optional. With no `TWILIO_*` settings the system handles email only, exactly as before.
+
+**WhatsApp** is two-way and works like email: the same AI decision, safety checks, escalation,
+SLA clocks, audit log and dashboard. Each phone number has one open ticket at a time; after it is
+closed, the next message opens a new one. While a ticket is escalated a colleague replies from
+the ticket page ("Reply on WhatsApp"); the bot still answers general questions the knowledge base
+covers (adding that a colleague has the earlier request), and otherwise sends a short holding note,
+at most once every 2 hours. WhatsApp only allows free-form
+replies within 24 hours of the customer's last message; after that the reply box explains why it
+is disabled.
+
+**SMS** is one-way: the customer gets a text when their ticket is closed (by a colleague) or
+expires, if we have their phone number (WhatsApp tickets always do). The text comes from a fixed
+template, ends with "This is an automatic SMS, replies are not read.", and is sent once per close.
+Each text and its delivery status show on the ticket page.
+
+**Auto-close**: answered tickets close themselves when the customer has not replied for 7 days
+(set on the SLA rules page; 0 turns it off). Escalated tickets never close on their own. The
+poller runs this every 5 minutes.
+
+### Setting it up (sandbox and trial)
+
+1. In the Twilio console, open *Messaging > Try it out > Send a WhatsApp message* and join the
+   sandbox from your phone (send the join code to +1 415 523 8886).
+2. Fill in `backend/.env`: `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`,
+   `TWILIO_WHATSAPP_FROM=whatsapp:+14155238886`, `ALLOWED_PHONES` (your number, E.164), and for SMS
+   `TWILIO_SMS_FROM` (your Twilio number) and `SMS_ENABLED=true`. A trial account texts only
+   numbers verified in the console.
+3. Start the tunnel. With a Cloudflare named tunnel (fixed hostname): in Cloudflare's Zero Trust
+   dashboard give the tunnel a public hostname whose service is `http://nginx:8081`, put its token
+   in the root `.env` as `CLOUDFLARE_TUNNEL_TOKEN`, then run `docker compose --profile whatsapp up -d`.
+   Without one, `docker compose --profile whatsapp-quick up -d` starts a quick tunnel and
+   `docker compose logs tunnel-quick` shows its `https://....trycloudflare.com` address (new on
+   every restart).
+4. Set `PUBLIC_BASE_URL` in `backend/.env` to that address (no trailing slash) and run
+   `docker compose up -d api poller`.
+5. In the sandbox settings, set *When a message comes in* to `<PUBLIC_BASE_URL>/api/twilio/whatsapp`
+   (HTTP POST). Delivery updates come back to `/api/twilio/status` on their own.
+6. Optional, for the tap-to-pick welcome menu: `cd backend && uv run python scripts/create_whatsapp_menu.py`,
+   put the printed `TWILIO_MENU_CONTENT_SID` in `backend/.env` and run `docker compose up -d api`.
+
+**Welcome menu.** A short greeting ("Hi", "Mhoro", "Sawubona") gets a welcome and a list of
+ready-made questions instead of an AI reply. A tap (or typing the item's number) asks that
+question; "Talk to a person" hands the ticket to a colleague. The questions live in
+`backend/resources/whatsapp/menu.json`; rerun the script after editing it. Without a ContentSid
+the menu goes out as a numbered text list. Test messages to send from your phone are in
+`backend/docs/test-whatsapp.md` (local only, not committed).
+
+Only those two paths are reachable through the tunnel (nginx's internal port 8081); the dashboard
+stays on localhost. Every webhook must carry a valid Twilio signature for `PUBLIC_BASE_URL`, and
+only numbers in `ALLOWED_PHONES` are handled.
+
 ## Running the backend
 
 Run everything from `backend/`. Settings live in `backend/.env` (see `.env.example`). The database
@@ -92,7 +150,7 @@ uv sync                                                          # install depen
 uv run watchfiles "python -m app.scheduler.inbox_poller" app .env   # poller, restarts on change
 uv run fastapi dev app/main.py                                   # API (GET /health)
 uv run python -m tests.evals.run_evals                           # evals
-uv run python -m scripts.seed_knowledge_base                     # load the knowledge base, only into an empty table
+uv run python -m scripts.seed_knowledge_base                     # add knowledge-base entries never seeded before (keeps dashboard edits and deletions)
 uv run python -m scripts.seed_knowledge_base --sync              # reload it from resources/ (overwrites dashboard edits)
 uv run python -m scripts.migrate                                 # apply new migrations
 ```
@@ -162,6 +220,62 @@ and there is no background job. Tickets show a badge and can be filtered to at-r
 the bell announces at-risk and breached escalations. The clock maths is in
 `backend/app/service/sla_service.py` and tested in `backend/tests/unit` (`uv run pytest tests/unit`).
 
+### Answer, then hand over
+
+Some requests always go to a colleague: a refund, a payment problem, a specific order's status,
+changing or cancelling an order, or asking to be called back. If the same message also asks a
+general question ("I want a refund - what is your refund policy?"), the assistant answers that
+question from the knowledge base and then says a colleague will pick up the request. It never
+approves or promises anything; if its answer fails the safety checks, the customer gets the plain
+acknowledgement instead. General questions alone (prices, contact details, branches, hours,
+policies) are simply answered. The store's own phone numbers, emails and website, taken from the
+`company` knowledge-base section, are the only contact details a reply may contain.
+
+### Assignment and reminders
+
+Every escalated ticket is assigned to an agent automatically (admins only when no agent is
+active). The pick is: online agents first (seen on the dashboard in the last 15 minutes), then
+the fewest open escalations, then whoever has waited longest since their last assignment.
+Admins can reassign from the ticket page; agents can "Take it". The tickets list has an
+"Assigned to me" filter, the Users page shows "Last seen", and the bell shows "Assigned to you".
+
+If the assignee is offline and nobody has replied 15 minutes after assignment, they get a
+reminder; 30 minutes after that the ticket moves to the next agent (both times set on the SLA
+rules page, which can also turn auto-assignment off). The poller runs this about once a minute.
+Reminders are always recorded in the audit log, but they are only emailed when
+`ASSIGNMENT_EMAILS=true`; the demo users' addresses are not real, so give agents real emails on
+the Users page first. `DASHBOARD_URL` sets the link in the email.
+
+### Enquiries and tickets
+
+Not every conversation is a ticket. A customer who only asks for information (prices, branches,
+policies) and gets an answer from the assistant is an **enquiry**, listed on the Enquiries page.
+It becomes a **ticket**, for good, as soon as it needs a colleague: the assistant escalates it, a
+colleague replies or reopens it, or someone presses "Make it a ticket". The Tickets page, its stat
+cards, assignment and the escalation SLA clocks only cover tickets; the dashboard counts both
+("Conversations: x tickets, y enquiries"). Enquiries still close themselves after the auto-close
+period.
+
+### Photos, videos and files
+
+Customers can send photos, videos, voice notes and PDFs on WhatsApp or by email. They are stored
+in the `media` volume (`MEDIA_DIR`) and shown in the message on the ticket page: photo thumbnails
+that open larger, video and voice-note players, and PDFs to download. A message with files always
+goes to a colleague.
+
+- **Checks**: only JPEG, PNG, WebP, HEIC, PDF, MP4, 3GP and OGG, recognised from the file's own
+  bytes (a renamed file or an SVG/HTML file is refused); at most 10 files a message and
+  `MEDIA_MAX_MB` (16) each. Refused files are noted on the message and never stored. WhatsApp
+  files are downloaded only from Twilio's own API address.
+- **AI note**: for each customer photo, the vision model (`VISION_MODEL`) writes a short note for
+  colleagues ("a solar panel with a cracked corner"). It is shown only on the ticket page: it is
+  never sent to the customer and never used to decide a reply. `VISION_NOTES=false` turns it off.
+- **Sending files**: colleagues can attach up to 5 files to a reply. By email they go as
+  attachments. On WhatsApp, Twilio fetches each file from a signed link that expires after an hour
+  (`/api/twilio/media/...`, the only extra path the tunnel lets through); customers' files can
+  never be reached that way.
+- Files are only served to logged-in staff, with headers that stop the browser running anything.
+
 ### Roles
 
 | | Admin | Agent |
@@ -171,7 +285,8 @@ the bell announces at-risk and breached escalations. The clock maths is in
 | Assistant, notifications | Yes | Yes |
 | Read the knowledge base | Yes | Yes |
 | Add, edit and delete knowledge base entries | Yes | No |
-| SLA rules, audit log | Yes | No |
+| SLA rules (incl. auto-close), audit log | Yes | No |
+| Reply to WhatsApp tickets | Yes | Yes |
 | Manage users | Yes | No |
 
 Create the first admin (asks for the password, at least 10 characters):

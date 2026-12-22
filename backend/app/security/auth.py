@@ -60,6 +60,7 @@ def get_current_user(credentials: HTTPAuthorizationCredentials | None = Depends(
         raise unauthorized from None
     if user is None or not user["active"]:
         raise unauthorized
+    user_repository.touch_last_seen(user["id"])  # presence for auto-assignment
     return user
 
 

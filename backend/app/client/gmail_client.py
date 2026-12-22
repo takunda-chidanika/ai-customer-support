@@ -55,6 +55,12 @@ class GmailClient:
     def get_thread(self, thread_id: str) -> dict:
         return self.users.threads().get(userId="me", id=thread_id, format="full").execute()
 
+    def get_attachment(self, message_id: str, attachment_id: str) -> bytes:
+        """The bytes of one attachment (Gmail sends large files separately from the message)."""
+        found = self.users.messages().attachments().get(
+            userId="me", messageId=message_id, id=attachment_id).execute()
+        return base64.urlsafe_b64decode(found["data"])
+
     def add_label(self, message_id: str, name: str) -> None:
         self.users.messages().modify(
             userId="me", id=message_id, body={"addLabelIds": [self.label_ids[name]]}
@@ -78,11 +84,25 @@ class GmailClient:
         label_id = self.label_ids[ESCALATED_LABEL]
         return any(label_id in m.get("labelIds", []) for m in thread["messages"])
 
-    def send_reply(self, message: dict, body: str) -> dict:
-        raw = base64.urlsafe_b64encode(build_reply(message, body).as_bytes()).decode()
+    def send_reply(self, message: dict, body: str, files: list[tuple[bytes, str, str]] | None = None) -> dict:
+        """Reply in the thread. files: (bytes, content type, filename), already checked."""
+        raw = base64.urlsafe_b64encode(build_reply(message, body, files).as_bytes()).decode()
         return self.users.messages().send(
             userId="me", body={"raw": raw, "threadId": message["threadId"]}
         ).execute()
+
+    def send_email(self, to: str, subject: str, body: str) -> dict:
+        """A new plain email from the support address, such as a reminder to a colleague."""
+        raw = base64.urlsafe_b64encode(build_email(to, subject, body).as_bytes()).decode()
+        return self.users.messages().send(userId="me", body={"raw": raw}).execute()
+
+
+def build_email(to: str, subject: str, body: str) -> EmailMessage:
+    email = EmailMessage()
+    email["To"] = to
+    email["Subject"] = subject.replace("\n", " ").replace("\r", " ")[:200]
+    email.set_content(body)
+    return email
 
 
 def latest_customer_message(thread: dict, own_address: str) -> dict | None:
@@ -94,7 +114,7 @@ def latest_customer_message(thread: dict, own_address: str) -> dict | None:
     return None
 
 
-def build_reply(message: dict, body: str) -> EmailMessage:
+def build_reply(message: dict, body: str, files: list[tuple[bytes, str, str]] | None = None) -> EmailMessage:
     """Compose the reply to a customer message."""
     headers = get_headers(message)
     subject = headers.get("subject", "")
@@ -106,4 +126,7 @@ def build_reply(message: dict, body: str) -> EmailMessage:
     reply["In-Reply-To"] = headers["message-id"]
     reply["References"] = f"{headers.get('references', '')} {headers['message-id']}".strip()
     reply.set_content(body)
+    for data, content_type, filename in files or []:
+        maintype, subtype = content_type.split("/", 1)
+        reply.add_attachment(data, maintype=maintype, subtype=subtype, filename=filename)
     return reply

@@ -21,6 +21,10 @@ def _snapshot(rules: dict) -> dict:
     """The rules as plain JSON, for the audit log's before/after."""
     return {
         "at_risk_percent": rules["at_risk_percent"],
+        "auto_close_days": rules.get("auto_close_days"),
+        "auto_assign": rules.get("auto_assign"),
+        "remind_after_minutes": rules.get("remind_after_minutes"),
+        "reassign_after_minutes": rules.get("reassign_after_minutes"),
         "business_hours": [
             f"{h['weekday']}: {str(h['opens'])[:5]}-{str(h['closes'])[:5]}" for h in rules["business_hours"]
         ],
@@ -62,6 +66,9 @@ def replace_rules(rules: SlaRulesIn, user: dict = Depends(require_role("admin"))
         rules.at_risk_percent,
         [h.model_dump() for h in rules.business_hours],
         [t.model_dump() for t in rules.targets],
+        rules.auto_close_days,
+        {"auto_assign": rules.auto_assign, "remind_after_minutes": rules.remind_after_minutes,
+         "reassign_after_minutes": rules.reassign_after_minutes},
     )
     after = sla_repository.get_rules()
     audit(user, "sla.rules_updated", "Changed the SLA rules", entity_type="sla", before=before,

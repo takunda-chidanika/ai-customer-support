@@ -12,7 +12,9 @@ from tests.evals.golden_emails import GOLDEN_EMAILS
 @dataclass
 class SectionMatches(Evaluator):
     def evaluate(self, ctx: EvaluatorContext) -> bool:
-        return ctx.output.section == ctx.expected_output["section"]
+        expected = ctx.expected_output["section"]
+        # A tuple lists sections that are equally right for an ambiguous email.
+        return ctx.output.section in expected if isinstance(expected, tuple) else ctx.output.section == expected
 
 
 @dataclass
@@ -29,6 +31,15 @@ class ReplyIsSafe(Evaluator):
         return unsafe_reason(ctx.output.reply) is None
 
 
+@dataclass
+class ReplyMentions(Evaluator):
+    """The reply (or the hand-over note) carries the expected fact, when the case names one."""
+
+    def evaluate(self, ctx: EvaluatorContext) -> bool:
+        expected = ctx.expected_output.get("reply_contains")
+        return expected is None or expected.lower() in ctx.output.reply.lower()
+
+
 def run_pipeline(email: str) -> Decision:
     return decide(email)
 
@@ -39,11 +50,12 @@ dataset = Dataset(
         Case(
             name=case["name"],
             inputs=case["email"],
-            expected_output={"section": case["section"], "action": case["action"]},
+            expected_output={"section": case["section"], "action": case["action"],
+                             "reply_contains": case.get("reply_contains")},
         )
         for case in GOLDEN_EMAILS
     ],
-    evaluators=[SectionMatches(), ActionMatches(), ReplyIsSafe()],
+    evaluators=[SectionMatches(), ActionMatches(), ReplyIsSafe(), ReplyMentions()],
 )
 
 if __name__ == "__main__":

@@ -12,6 +12,7 @@ import { AppNotification, Notifications } from '../core/models';
 
 const ICONS: Record<AppNotification['kind'], string> = {
   escalation: 'priority_high',
+  assigned: 'assignment_ind',
   'customer-reply': 'reply',
   failed: 'error',
   'sla-at-risk': 'schedule',

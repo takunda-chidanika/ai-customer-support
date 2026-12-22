@@ -16,8 +16,10 @@ client_ip: ContextVar[str | None] = ContextVar("client_ip", default=None)
 SAFE_FIELDS = {
     "user": {"email", "full_name", "role", "active"},
     "kb_entry": {"section", "title", "content"},
-    "ticket": {"status", "subject", "customer_email", "proposed_action", "category"},
-    "sla": {"at_risk_percent", "business_hours", "targets", "holiday"},
+    "ticket": {"status", "subject", "customer_email", "customer_phone", "channel", "proposed_action",
+               "category", "closed_reason", "assigned_to", "assigned_to_name", "kind"},
+    "sla": {"auto_close_days", "at_risk_percent", "business_hours", "targets", "holiday",
+            "auto_assign", "remind_after_minutes", "reassign_after_minutes"},
 }
 
 

@@ -8,6 +8,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.controller import (
     assistant_controller,
+    attachment_controller,
     audit_controller,
     auth_controller,
     dashboard_controller,
@@ -15,6 +16,7 @@ from app.controller import (
     knowledge_base_controller,
     sla_controller,
     stats_controller,
+    twilio_controller,
     user_controller,
 )
 from app.service import audit
@@ -38,6 +40,8 @@ app.include_router(assistant_controller.router)
 app.include_router(sla_controller.router)
 app.include_router(audit_controller.router)
 app.include_router(stats_controller.router)
+app.include_router(twilio_controller.router)
+app.include_router(attachment_controller.router)
 
 # The built Angular dashboard (frontend/, `npm run build`). Mounted last, so the API wins.
 DASHBOARD = Path(__file__).resolve().parents[2] / "frontend" / "dist" / "dashboard" / "browser"

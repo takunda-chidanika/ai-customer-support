@@ -3,10 +3,13 @@ import time
 
 from app.config.settings import settings
 from app.client.gmail_client import GmailClient
+from app.service import assignment_service
 from app.service.email_processing_service import handle_message
 from app.service.thread_sync_service import sync_active_tickets
+from app.service.ticket_service import expire_stale
 
 SYNC_EVERY = 10  # polls; at 30 s that is every 5 minutes
+ASSIGN_EVERY = 2  # polls; about once a minute
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 logger = logging.getLogger("poller")
@@ -39,6 +42,23 @@ def main() -> None:
                     logger.info("Synced %s messages from Gmail threads", synced)
         except Exception:
             logger.exception("Poll failed")
+        if polls % SYNC_EVERY == 0:
+            try:
+                # Answered tickets the customer left quiet close themselves (and get an SMS).
+                # Separate from the Gmail work, so it runs even when Gmail is unreachable.
+                expired = expire_stale()
+                if expired:
+                    logger.info("Auto-closed %s quiet tickets", expired)
+            except Exception:
+                logger.exception("Auto-close failed")
+        if polls % ASSIGN_EVERY == 0:
+            try:
+                # Escalated tickets: assign, remind away colleagues, move tickets on.
+                done = assignment_service.run_due()
+                if any(done.values()):
+                    logger.info("Assignment: %s", done)
+            except Exception:
+                logger.exception("Assignment run failed")
         polls += 1
         time.sleep(settings.poll_interval_seconds)
 

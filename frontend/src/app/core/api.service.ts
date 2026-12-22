@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {
   Analytics,
+  Assignee,
   AuditPage,
   ChatTurn,
   Entry,
@@ -28,16 +29,28 @@ export class ApiService {
     return this.http.post<{ messages: number }>('/api/poll', {});
   }
 
-  tickets() {
-    return this.http.get<Ticket[]>('/api/tickets');
+  tickets(kind: 'ticket' | 'enquiry' = 'ticket') {
+    return this.http.get<Ticket[]>('/api/tickets', { params: { kind } });
   }
 
   ticket(ticketId: number) {
     return this.http.get<Ticket>(`/api/tickets/${ticketId}`);
   }
 
-  replyToTicket(ticketId: number, body: string, close = true) {
-    return this.http.post<Ticket>(`/api/tickets/${ticketId}/reply`, { body, close });
+  replyToTicket(ticketId: number, body: string, close = true, files: File[] = []) {
+    if (!files.length) {
+      return this.http.post<Ticket>(`/api/tickets/${ticketId}/reply`, { body, close });
+    }
+    const form = new FormData();
+    form.append('body', body);
+    form.append('close', String(close));
+    for (const file of files) form.append('files', file, file.name);
+    return this.http.post<Ticket>(`/api/tickets/${ticketId}/reply-with-files`, form);
+  }
+
+  /** The file as a blob, fetched with the login token (never a token in a URL). */
+  attachment(id: number) {
+    return this.http.get(`/api/attachments/${id}`, { responseType: 'blob' });
   }
 
   closeTicket(ticketId: number) {
@@ -46,6 +59,19 @@ export class ApiService {
 
   reopenTicket(ticketId: number) {
     return this.http.post<Ticket>(`/api/tickets/${ticketId}/reopen`, {});
+  }
+
+  /** userId null unassigns. Agents may only pass their own id. */
+  promoteTicket(id: number) {
+    return this.http.post<Ticket>(`/api/tickets/${id}/promote`, {});
+  }
+
+  setAssignee(ticketId: number, userId: number | null) {
+    return this.http.put<Ticket>(`/api/tickets/${ticketId}/assignee`, { user_id: userId });
+  }
+
+  assignees() {
+    return this.http.get<Assignee[]>('/api/assignees');
   }
 
   syncTicket(ticketId: number) {
@@ -92,7 +118,7 @@ export class ApiService {
     return this.http.get<SlaRules>('/api/sla');
   }
 
-  saveSlaRules(rules: Pick<SlaRules, 'at_risk_percent' | 'business_hours' | 'targets'>) {
+  saveSlaRules(rules: Pick<SlaRules, 'at_risk_percent' | 'auto_close_days' | 'auto_assign' | 'remind_after_minutes' | 'reassign_after_minutes' | 'business_hours' | 'targets'>) {
     return this.http.put<SlaRules>('/api/sla', rules);
   }
 

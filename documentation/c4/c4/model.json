@@ -22,13 +22,13 @@
     {
       "id": "support",
       "name": "AI Customer Support",
-      "description": "Answers Musha Living's support emails or hands them to a colleague",
+      "description": "Answers Musha Living's support emails and WhatsApp chats or hands them to a colleague",
       "containers": [
         {
           "id": "poller",
           "name": "Email Poller",
           "technology": "Python, Pydantic AI",
-          "description": "Watches the inbox, decides, then replies or escalates",
+          "description": "Watches the inbox, replies or escalates, auto-closes quiet tickets",
           "components": [
             {
               "id": "loop",
@@ -96,7 +96,7 @@
           "id": "api",
           "name": "Support API",
           "technology": "Python, FastAPI",
-          "description": "Dashboard API: tickets, SLA clocks in business hours, audit log, staff assistant"
+          "description": "Dashboard API, Twilio webhooks, SLA clocks, audit log, staff assistant"
         },
         {
           "id": "db",
@@ -121,9 +121,10 @@
     },
     {
       "id": "whatsapp",
-      "name": "WhatsApp",
+      "name": "Twilio",
       "external": true,
-      "description": "Planned: customer chats through Meta's Cloud API"
+      "description": "WhatsApp chats both ways, one-way SMS notices",
+      "technology": "WhatsApp and SMS"
     }
   ],
   "relationships": [
@@ -257,17 +258,17 @@
     {
       "from": "customer",
       "to": "whatsapp",
-      "description": "Chats with Musha Living on (planned)"
+      "description": "Chats on WhatsApp and gets SMS notices from"
     },
     {
       "from": "whatsapp",
       "to": "support",
-      "description": "Forwards customer chats to (planned)"
+      "description": "Forwards WhatsApp chats to"
     },
     {
       "from": "support",
       "to": "whatsapp",
-      "description": "Replies to chats through (planned)"
+      "description": "Replies on WhatsApp and sends SMS through"
     },
     {
       "from": "admin",
@@ -308,14 +309,20 @@
     {
       "from": "whatsapp",
       "to": "api",
-      "description": "Forwards customer chats to (planned)",
-      "technology": "HTTPS webhook"
+      "description": "Forwards WhatsApp chats and delivery status to",
+      "technology": "Signed HTTPS webhook, Cloudflare Tunnel"
     },
     {
       "from": "api",
       "to": "whatsapp",
-      "description": "Sends replies and templates through (planned)",
-      "technology": "Cloud API, HTTPS"
+      "description": "Sends WhatsApp replies and SMS through",
+      "technology": "Twilio REST API, HTTPS"
+    },
+    {
+      "from": "poller",
+      "to": "whatsapp",
+      "description": "Texts customers about expired tickets through",
+      "technology": "Twilio REST API, HTTPS"
     }
   ],
   "views": [
@@ -329,7 +336,7 @@
       "type": "container",
       "scope": "support",
       "key": "level-2-container",
-      "description": "The parts that run and where data lives, with WhatsApp planned",
+      "description": "The parts that run and where data lives, with WhatsApp and SMS through Twilio",
       "excludeRelationships": [
         {
           "from": "api",

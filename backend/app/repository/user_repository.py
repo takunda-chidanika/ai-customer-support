@@ -2,7 +2,7 @@
 
 from app.repository.database import connect
 
-PUBLIC_COLUMNS = "id, email, full_name, role, active, created_at, updated_at"
+PUBLIC_COLUMNS = "id, email, full_name, role, active, created_at, updated_at, last_seen_at"
 
 
 def get_by_email(email: str) -> dict | None:
@@ -57,3 +57,32 @@ def count_active_admins() -> int:
             "select count(*) as n from users where role = 'admin' and active"
         ).fetchone()
         return row["n"]
+
+
+def touch_last_seen(user_id: int) -> None:
+    """Presence for auto-assignment: written at most once a minute per user."""
+    with connect() as conn:
+        conn.execute(
+            "update users set last_seen_at = now() where id = %s "
+            "and (last_seen_at is null or last_seen_at < now() - interval '1 minute')",
+            (user_id,),
+        )
+
+
+def assignment_candidates(role: str) -> list[dict]:
+    """Active users of a role with how many escalated tickets they hold now."""
+    with connect() as conn:
+        return conn.execute(
+            """
+            select u.id, u.email, u.full_name, u.last_seen_at, u.last_assigned_at,
+                   (select count(*) from tickets t
+                    where t.assigned_to = u.id and t.status = 'escalated') as open_count
+            from users u where u.active and u.role = %s order by u.id
+            """,
+            (role,),
+        ).fetchall()
+
+
+def mark_assigned(user_id: int) -> None:
+    with connect() as conn:
+        conn.execute("update users set last_assigned_at = now() where id = %s", (user_id,))

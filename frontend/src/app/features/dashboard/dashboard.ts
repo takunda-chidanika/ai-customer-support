@@ -56,9 +56,9 @@ const cell = (value: number | null | undefined, unit = '') => (value === null ||
     @if (data(); as d) {
       <section class="kpis" aria-label="Key numbers">
         <div class="kpi card cut">
-          <p class="label">Tickets</p>
+          <p class="label">Conversations</p>
           <p class="kpi-value">{{ d.kpis.tickets }}</p>
-          <p class="kpi-note">{{ d.kpis.emails_handled }} emails handled</p>
+          <p class="kpi-note">{{ d.kpis.real_tickets }} tickets, {{ d.kpis.enquiries }} enquiries</p>
         </div>
         <div class="kpi card cut">
           <p class="label">Answered by AI</p>
@@ -303,6 +303,14 @@ export class Dashboard implements OnInit {
         options: barList(d.by_category),
         table: { head: ['Topic', 'Tickets'], rows: d.by_category.map((r) => [r.name, r.value]) },
         empty: d.by_category.length ? undefined : 'No tickets in this period.',
+      },
+      {
+        key: 'channels',
+        title: 'By channel',
+        subtitle: 'Where customers wrote from.',
+        options: barList(d.by_channel.map((r) => ({ ...r, name: r.name === 'whatsapp' ? 'WhatsApp' : 'Email' }))),
+        table: { head: ['Channel', 'Tickets'], rows: d.by_channel.map((r) => [r.name === 'whatsapp' ? 'WhatsApp' : 'Email', r.value]) },
+        empty: d.by_channel.length ? undefined : 'No tickets in this period.',
       },
       {
         key: 'actions',

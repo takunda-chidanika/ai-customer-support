@@ -33,6 +33,13 @@ def stats(page: str, user: dict = Depends(get_current_user)) -> list[dict]:
             _card("At risk", at_risk, "close to their target", "alert" if at_risk else "default"),
             _card("Closed this week", c["closed_week"], "last 7 days"),
         ]
+    if page == "enquiries":
+        return [
+            _card("Conversations", c["week"], "started in the last 7 days"),
+            _card("Answered by AI", c["answered_week"], "information only, no colleague needed"),
+            _card("Became tickets", c["became_tickets"], "needed a colleague, last 7 days"),
+            _card("Auto-closed", c["auto_closed"], "quiet for the auto-close period, last 7 days"),
+        ]
     if page == "events":
         return [
             _card("Processed", c["processed"], "last 7 days"),

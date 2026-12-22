@@ -4,7 +4,10 @@
 #   api       FastAPI, reachable only through nginx
 #   poller    checks the inbox and answers emails
 #   postgres  the database (data in the pgdata volume)
+#   (attachments live in the media volume, shared by api and poller)
 #   migrate   applies new migrations, loads the knowledge base and the demo data, then exits
+#   tunnel    optional (profile whatsapp): your named Cloudflare tunnel for Twilio's webhook
+#   tunnel-quick  optional (profile whatsapp-quick): random trycloudflare.com URL instead
 #
 # Postgres settings come from .env next to this file (see .env.example); the app's other
 # settings from backend/.env.
@@ -21,6 +24,8 @@ services:
     image: nginx:1.29-alpine
     ports:
       - "127.0.0.1:${WEB_PORT:-8080}:80"
+      # Twilio-only port for a cloudflared running on this machine (localhost only).
+      - "127.0.0.1:${TWILIO_PORT:-8081}:8081"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
       - dashboard:/usr/share/nginx/html:ro
@@ -40,6 +45,9 @@ services:
     build: ./backend
     env_file: backend/.env
     environment: *database-url
+    # Attachments (MEDIA_DIR defaults to ./media, i.e. /app/media), shared with the poller.
+    volumes:
+      - media:/app/media
     # Not published: only nginx reaches it, on the internal network.
     expose:
       - "8000"
@@ -59,9 +67,32 @@ services:
     env_file: backend/.env
     environment: *database-url
     command: ["python", "-m", "app.scheduler.inbox_poller"]
+    volumes:
+      - media:/app/media
     depends_on:
       migrate:
         condition: service_completed_successfully
+    restart: unless-stopped
+
+  # Named Cloudflare tunnel (fixed hostname). Needs CLOUDFLARE_TUNNEL_TOKEN in .env and,
+  # in Cloudflare, a public hostname routed to http://nginx:8081.
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: [whatsapp]
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    command: ["tunnel", "--no-autoupdate", "run"]
+    depends_on:
+      - nginx
+    restart: unless-stopped
+
+  # Throwaway quick tunnel (random trycloudflare.com URL, changes on restart).
+  tunnel-quick:
+    image: cloudflare/cloudflared:latest
+    profiles: [whatsapp-quick]
+    command: ["tunnel", "--no-autoupdate", "--url", "http://nginx:8081"]
+    depends_on:
+      - nginx
     restart: unless-stopped
 
   postgres:
@@ -94,3 +125,4 @@ services:
 volumes:
   dashboard:
   pgdata:
+  media:
