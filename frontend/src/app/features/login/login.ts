@@ -17,7 +17,7 @@ import { errorMessage } from '../../core/errors';
       <form class="card cut form-card login-card" [formGroup]="form" (ngSubmit)="submit()">
         <p class="brand brand-on-light"><span class="dot"></span>{{ brand }} support</p>
         <h1>Log in</h1>
-        <p class="subtitle">The support dashboard for the email assistant.</p>
+        <p class="subtitle">The support dashboard for the email and WhatsApp assistant.</p>
 
         <mat-form-field appearance="outline">
           <mat-label>Email</mat-label>

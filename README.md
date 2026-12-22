@@ -1,7 +1,26 @@
 # AI customer support
 
-An AI email support agent for Musha Living. It reads a Gmail inbox, answers customer emails from a
-knowledge base, and hands everything else to a person.
+An AI support agent for Musha Living. It answers customer emails (Gmail) and WhatsApp chats
+(Twilio) from a knowledge base, hands everything else to a person, and gives the team a dashboard
+for tickets, service levels and the knowledge base.
+
+## Architecture
+
+The diagrams follow the [C4 model](https://c4model.com). Their sources (Excalidraw and the shared
+`model.json`) are in [`documentation/c4/c4/`](documentation/c4/c4/).
+
+### Level 1: System context
+
+Who uses the system and the outside services it depends on.
+
+![C4 level 1: system context diagram](documentation/c4/01-level-1-context.gif)
+
+### Level 2: Containers
+
+The parts that run (dashboard, API, email poller, database) and how they talk to Gmail, Twilio
+and the AI provider.
+
+![C4 level 2: container diagram](documentation/c4/02-level-2-container.svg)
 
 ## Repository layout
 
@@ -50,9 +69,12 @@ the dashboard and prints the links. `./start.sh --tunnel` also starts the Cloudf
 docker compose up -d --build                 # build and start everything
 ```
 
-Open http://localhost:8080. Every `up` runs the `migrate` service, which applies new migrations,
-loads the knowledge base and seeds the demo (`scripts/seed_demo.py`): two logins and a few
-example tickets. It is safe to run again; existing users and demo rows are left alone.
+Open http://localhost:8080. The API docs are at http://localhost:8080/docs (Swagger UI) and
+`/redoc`; log in with `POST /api/auth/login`, then paste the `token` into **Authorize**. Like the
+dashboard, they are only reachable from this machine, never through the tunnel.
+
+Every `up` runs the `migrate` service, which applies new migrations, loads the knowledge base and
+seeds the demo (`scripts/seed_demo.py`): two logins and a few example tickets. It is safe to run again; existing users and demo rows are left alone.
 
 | Demo login | Role |
 |---|---|
