@@ -4,6 +4,28 @@ An AI support agent for Musha Living. It answers customer emails (Gmail) and Wha
 (Twilio) from a knowledge base, hands everything else to a person, and gives the team a dashboard
 for tickets, service levels and the knowledge base.
 
+Open source under the [MIT license](LICENSE): use it, change it and run it for your own business.
+
+## Use it for your own business
+
+The repository is set up for Musha Living, but nothing in the code is tied to it. To make the
+agent yours, change these and leave the rest alone:
+
+| What | Where |
+|---|---|
+| What the agent knows: products, delivery, returns, policies | `backend/resources/knowledge_base/*.md`, or the Knowledge base page in the dashboard |
+| How it sounds, and the languages it replies in | `backend/resources/knowledge_base/brand-and-tone.md` |
+| What must always go to a person | `backend/resources/knowledge_base/escalation-rules.md` |
+| The WhatsApp welcome menu | `backend/resources/whatsapp/menu.json` |
+| Your inbox, WhatsApp number and AI models | `backend/.env` (start from `backend/.env.example`) |
+| The test emails that prove a change did not break anything | `backend/tests/evals/golden_emails.py` |
+
+Write your own test emails before you change a prompt or a model, then run the evals after every
+change. That is how you know the agent got better and not worse.
+
+Ideas for taking it further: more channels (web chat, Facebook, SMS replies), your order or stock
+system as a tool the agent can call, other languages, or a different AI provider.
+
 ## Architecture
 
 The diagrams follow the [C4 model](https://c4model.com). Their sources (Excalidraw and the shared
@@ -330,3 +352,9 @@ npm run build      # builds to frontend/dist/dashboard/browser
 ```
 
 After `npm run build`, the API serves the dashboard itself at http://127.0.0.1:8000/.
+
+## License
+
+[MIT](LICENSE) © 2026 Takunda Chidanika. You are free to use, modify and sell what you build on
+it, as long as the license notice stays with the code. It comes with no warranty: test it with
+your own data before you let it answer real customers.
